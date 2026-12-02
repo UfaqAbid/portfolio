@@ -99,7 +99,7 @@ section { padding-block: 72px; border-top: 1px solid var(--line); }
 .tab.feedbtn { margin-left: auto; }
 .tab.feedbtn[aria-pressed="true"] { background: var(--hot); border-color: var(--hot); }
 
-.reels { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; }
+.reels { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 260px)); justify-content: start; gap: 18px; }
 .rcard, .slotwrap { display: grid; gap: 10px; min-width: 0; align-content: start; }
 .reel { aspect-ratio: 9 / 14; max-width: 100%; border-radius: 18px; border: 1px dashed #3a6470; display: grid; place-content: center; gap: 8px; text-align: center; padding: 20px; background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(255,255,255,.025) 14px 28px); }
 .reel b { font-family: var(--font-display); font-size: 1.15rem; }
@@ -225,7 +225,7 @@ button.reel.empty b { color: var(--ice); font-size: 1.05rem; }
 #rot { display: inline-block; color: var(--hot); transition: opacity .25s, transform .25s; }
 #rot.out { opacity: 0; transform: translateY(6px); }
 .hero { position: relative; }
-.hero::before { content: ""; position: absolute; inset: -40px -20px; background: radial-gradient(360px circle at var(--mx, 72%) var(--my, 30%), rgba(126, 232, 199, 0.10), transparent 60%); pointer-events: none; z-index: -1; }
+.hero::before { content: ""; position: absolute; inset: -40px 0; background: radial-gradient(360px circle at var(--mx, 72%) var(--my, 30%), rgba(126, 232, 199, 0.10), transparent 60%); pointer-events: none; z-index: -1; }
 .marquee { overflow: hidden; border-block: 1px solid var(--line); margin-bottom: 72px; padding-block: 14px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .marquee .track { display: flex; width: max-content; font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .marquee .track span { white-space: nowrap; padding-inline: 22px; }
