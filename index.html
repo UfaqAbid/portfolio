@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Ufaq Abid: UGC and AI video editor for TikTok and Instagram Reels ads.">
+<meta name="theme-color" content="#0a1a21">
+<style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Ufaq Abid Portfolio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap">
+<style id="page-css">
+/* Layout: calm lagoon-night look. Hero pairs a headline with a vertical phone frame and a timeline strip; sections follow the order a client decides in: proof, process, price, ask. */
+.aurora { position: fixed; inset: 0; z-index: -1; pointer-events: none; background:
+  radial-gradient(48vmax 36vmax at 12% 8%, rgba(126, 232, 199, 0.13), transparent 70%),
+  radial-gradient(44vmax 34vmax at 92% 30%, rgba(255, 157, 108, 0.11), transparent 70%),
+  radial-gradient(50vmax 40vmax at 40% 105%, rgba(143, 184, 255, 0.10), transparent 70%);
+  animation: drift 24s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-2%, 3%, 0) scale(1.08); } }
+:root {
+  --bg: #0a1a21;
+  --surface: #10282f;
+  --line: #20434d;
+  --fg: #eefaf6;
+  --muted: #9bb8b5;
+  --hot: #ff9d6c;
+  --ice: #7ee8c7;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 17px; line-height: 1.6; padding-block: 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ice); outline-offset: 3px; }
+.wrap { max-width: 1080px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.05; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 5vw, 3.1rem); font-weight: 800; letter-spacing: -0.02em; }
+h3 { font-size: 1.3rem; font-weight: 700; }
+p { margin: 0; }
+.label { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ice); }
+
+nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 20px; flex-wrap: wrap; }
+.logo { font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; text-decoration: none; }
+.logo span { color: var(--hot); }
+nav ul { display: flex; gap: 8px 20px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+nav ul a { text-decoration: none; color: var(--muted); font-size: 0.95rem; }
+nav ul a:hover { color: var(--fg); }
+
+.hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center; padding-block: 48px 72px; }
+.hero > * { min-width: 0; }
+.hero h1 { font-size: clamp(2.6rem, 7.5vw, 5.2rem); font-weight: 800; letter-spacing: -0.03em; margin-block: 18px 22px; }
+.hero h1 em { font-style: normal; color: var(--hot); text-shadow: 0 0 28px rgba(255, 157, 108, 0.55); }
+.hero p.lead { color: var(--muted); font-size: 1.15rem; max-width: 46ch; }
+.cta-row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 30px; }
+.btn { display: inline-block; padding: 14px 24px; border-radius: 999px; font-weight: 700; text-decoration: none; border: 1.5px solid var(--line); transition: transform .15s, box-shadow .15s; }
+.btn:hover { transform: translateY(-2px); }
+.btn.primary { background: var(--hot); border-color: var(--hot); color: #1d0e05; box-shadow: 0 0 32px rgba(255, 157, 108, 0.4); }
+.btn.ghost:hover { border-color: var(--ice); color: var(--ice); }
+.meta { display: flex; gap: 10px 26px; flex-wrap: wrap; margin-top: 34px; color: var(--muted); font-size: 0.92rem; }
+.meta b { color: var(--fg); font-weight: 500; }
+
+.phonecol { display: grid; gap: 14px; justify-items: center; min-width: 0; }
+.phone { width: min(100%, 280px); margin-inline: auto; aspect-ratio: 9 / 16; border-radius: 34px; border: 2px solid var(--line); background: linear-gradient(160deg, #3a2a3f 0%, #123036 55%, #0f4a4a 100%); position: relative; overflow: hidden; box-shadow: 0 0 0 6px var(--surface), 0 30px 80px rgba(255, 157, 108, 0.22); }
+.phone .cap { position: absolute; inset: auto 16px 74px; text-align: center; font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; line-height: 1.15; text-transform: uppercase; }
+.phone .cap span { background: var(--hot); color: #1d0e05; padding: 0 8px; border-radius: 6px; }
+.phone .hook { position: absolute; top: 20px; left: 16px; right: 16px; display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.7rem; color: var(--ice); }
+.phone .bar { position: absolute; left: 16px; right: 16px; bottom: 30px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.18); overflow: hidden; }
+.phone .bar i { display: block; height: 100%; width: 38%; background: var(--ice); animation: play 5s linear infinite; }
+@keyframes play { from { width: 4%; } to { width: 100%; } }
+.glow { position: absolute; width: 170px; height: 170px; border-radius: 50%; background: radial-gradient(circle, rgba(126, 232, 199, .5), transparent 70%); top: 22%; left: 24%; }
+.phone video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.phone .sound { position: absolute; right: 12px; bottom: 14px; font: inherit; font-size: 0.78rem; font-weight: 700; color: #1d0e05; background: var(--ice); border: 0; border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.introcap { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ice); min-height: 1.2em; }
+
+.timeline { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 16px; margin-bottom: 88px; overflow-x: auto; }
+.timeline .tr { display: flex; align-items: center; gap: 10px; min-width: 560px; margin-top: 8px; }
+.timeline .tr:first-child { margin-top: 0; }
+.timeline .tn { width: 52px; flex: none; font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); }
+.timeline .cl { height: 26px; border-radius: 5px; font-family: var(--font-mono); font-size: 0.68rem; display: flex; align-items: center; padding-inline: 8px; color: #0a1a21; white-space: nowrap; overflow: hidden; }
+.cl.h { background: var(--hot); flex: 12; } .cl.b { background: var(--ice); flex: 52; } .cl.c { background: #f6d98b; flex: 20; } .cl.g { background: #8fb8ff; flex: 16; }
+.timeline .row { display: flex; flex: 1; gap: 3px; }
+
+section { padding-block: 72px; border-top: 1px solid var(--line); }
+.sec-head { display: grid; gap: 14px; margin-bottom: 40px; max-width: 640px; }
+.sec-head p { color: var(--muted); }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 26px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.card p { color: var(--muted); font-size: 0.98rem; }
+.card .tag { font-family: var(--font-mono); font-size: 0.72rem; color: var(--hot); letter-spacing: .1em; text-transform: uppercase; }
+
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 22px; }
+.tab { font: inherit; font-size: 0.92rem; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px; cursor: pointer; }
+.tab:hover:not(:disabled) { color: var(--fg); border-color: var(--ice); }
+.tab[aria-pressed="true"] { color: #0a1a21; background: var(--ice); border-color: var(--ice); font-weight: 700; }
+.tab:disabled { opacity: 0.35; cursor: default; }
+.tab.feedbtn { margin-left: auto; }
+.tab.feedbtn[aria-pressed="true"] { background: var(--hot); border-color: var(--hot); }
+
+.reels { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; }
+.rcard, .slotwrap { display: grid; gap: 10px; min-width: 0; align-content: start; }
+.reel { aspect-ratio: 9 / 14; max-width: 100%; border-radius: 18px; border: 1px dashed #3a6470; display: grid; place-content: center; gap: 8px; text-align: center; padding: 20px; background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(255,255,255,.025) 14px 28px); }
+.reel b { font-family: var(--font-display); font-size: 1.15rem; }
+.reel span { color: var(--muted); font-size: 0.88rem; }
+.reel.vid { padding: 0; border-style: solid; border-color: var(--line); background: #000; position: relative; overflow: hidden; display: block; }
+.reel.vid video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.reel.vid figcaption { position: absolute; inset: auto 0 0; padding: 36px 14px 12px; background: linear-gradient(transparent, rgba(5, 14, 18, 0.85)); font-family: var(--font-display); font-weight: 700; pointer-events: none; }
+figure.reel { margin: 0; }
+.why { font-size: 0.9rem; color: var(--muted); }
+.why b { display: block; font-family: var(--font-mono); font-weight: 500; font-size: 0.7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ice); }
+.fx { position: absolute; inset: 0; display: none; pointer-events: none; }
+.reels.feed .fx { display: block; }
+.reels.feed figcaption { display: none; }
+.fx .rail { position: absolute; right: 8px; bottom: 64px; display: grid; gap: 12px; justify-items: center; }
+.fx .rail i { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.2); display: grid; place-items: center; font-style: normal; font-size: 0.95rem; color: #fff; }
+.fx .who { position: absolute; left: 12px; right: 56px; bottom: 14px; color: #fff; font-size: 0.8rem; text-shadow: 0 1px 6px #000; line-height: 1.35; }
+.note { margin-top: 22px; color: var(--muted); font-size: 0.92rem; }
+
+.cmp { display: grid; grid-template-columns: 1fr minmax(0, 360px); gap: 48px; align-items: center; }
+.cmp > * { min-width: 0; }
+.cmp ul { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; color: var(--muted); }
+.cmp li b { color: var(--fg); font-weight: 700; }
+.ba { position: relative; width: 100%; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); --pos: 50%; background: #000; }
+#bastage { position: absolute; inset: 0; }
+.ba .layer { position: absolute; inset: 0; }
+.ba .layer.after { clip-path: inset(0 0 0 var(--pos)); }
+.ba video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ph { position: absolute; inset: 0; display: grid; place-content: center; gap: 10px; text-align: center; padding: 28px; }
+.ph.raw { background: #2b2f33; filter: grayscale(1); color: #c3cacd; font-size: 0.95rem; }
+.ph.fin { background: linear-gradient(160deg, #3a2a3f 0%, #123036 55%, #0f4a4a 100%); }
+.ph .capn { justify-self: center; background: var(--hot); color: #1d0e05; font-family: var(--font-display); font-weight: 800; text-transform: uppercase; padding: 2px 10px; border-radius: 6px; font-size: 1.3rem; }
+.ph small { color: var(--muted); }
+.ba .tagc { position: absolute; top: 12px; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: .12em; text-transform: uppercase; background: rgba(5, 14, 18, .72); color: #fff; padding: 4px 10px; border-radius: 999px; pointer-events: none; }
+.ba .tagc.l { left: 12px; } .ba .tagc.r { right: 12px; }
+.ba .handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; background: #fff; pointer-events: none; }
+.ba .handle i { position: absolute; top: 50%; left: 50%; width: 38px; height: 38px; border-radius: 50%; background: #fff; transform: translate(-50%, -50%); box-shadow: 0 4px 18px rgba(0,0,0,.45); }
+.ba .handle i::before { content: "\2194"; position: absolute; inset: 0; display: grid; place-items: center; color: #0a1a21; font-style: normal; font-weight: 700; }
+.ba input[type="range"] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.ba:focus-within { outline: 2px solid var(--ice); outline-offset: 3px; }
+
+.aisteps { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+.pane { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: grid; gap: 14px; align-content: start; min-width: 0; }
+.pane p { color: var(--muted); font-size: 0.95rem; }
+.script { margin: 0; font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.7; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.clips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.clip { aspect-ratio: 9 / 12; border-radius: 10px; display: grid; align-content: end; padding: 8px; font-family: var(--font-mono); font-size: 0.66rem; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
+.clip:nth-child(1) { background: linear-gradient(160deg, #ff9d6c, #5a2a3f); } .clip:nth-child(2) { background: linear-gradient(160deg, #7ee8c7, #0f4a4a); } .clip:nth-child(3) { background: linear-gradient(160deg, #8fb8ff, #1c2f5a); } .clip:nth-child(4) { background: linear-gradient(160deg, #f6d98b, #5a4a1c); }
+.mini { width: min(100%, 190px); margin-inline: auto; aspect-ratio: 9 / 16; border-radius: 22px; border: 2px solid var(--line); overflow: hidden; position: relative; background: linear-gradient(160deg, #3a2a3f 0%, #123036 55%, #0f4a4a 100%); display: grid; place-content: center; text-align: center; padding: 14px; gap: 8px; }
+.mini video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mini .capn { justify-self: center; background: var(--hot); color: #1d0e05; font-family: var(--font-display); font-weight: 800; text-transform: uppercase; padding: 2px 8px; border-radius: 6px; }
+.mini small { color: var(--muted); }
+
+.pkgs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.pkg { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 28px; display: grid; gap: 16px; align-content: start; min-width: 0; }
+.pkg.pick { border-color: var(--hot); box-shadow: 0 0 40px rgba(255, 157, 108, 0.14); }
+.pkg .for { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--hot); }
+.pkg ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; color: var(--muted); font-size: 0.96rem; }
+.pkg li { padding-left: 22px; position: relative; }
+.pkg li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 10px; height: 2px; background: var(--ice); }
+.pkg .price { font-family: var(--font-display); font-weight: 800; font-size: 1.4rem; }
+
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.step { padding: 26px; display: grid; gap: 8px; border-left: 1px solid var(--line); min-width: 0; align-content: start; }
+.step:first-child { border-left: 0; }
+.step .t { font-family: var(--font-mono); color: var(--ice); font-size: 0.8rem; }
+.step p { color: var(--muted); font-size: 0.95rem; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { --c: #7ee8c7; padding: 8px 16px; border-radius: 999px; font-size: 0.95rem; font-weight: 500; color: var(--c); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); background: color-mix(in srgb, var(--c) 12%, var(--surface)); }
+.chip:nth-child(6n+2) { --c: #ff9d6c; } .chip:nth-child(6n+3) { --c: #8fb8ff; } .chip:nth-child(6n+4) { --c: #f6d98b; } .chip:nth-child(6n+5) { --c: #d6a6ff; } .chip:nth-child(6n+6) { --c: #ff8fb1; }
+
+.brief { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+.brief > * { min-width: 0; }
+.fields { display: grid; gap: 16px; }
+.fields label { display: grid; gap: 6px; font-size: 0.9rem; color: var(--muted); }
+.fields input, .fields select, .fields textarea, .owner select { font: inherit; font-size: 1rem; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; width: 100%; }
+.fields textarea { min-height: 170px; resize: vertical; line-height: 1.5; }
+.fields .acts { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.fields button.btn { font: inherit; font-weight: 700; cursor: pointer; }
+#bf-status { color: var(--ice); font-size: 0.9rem; }
+
+.faq { display: grid; gap: 10px; max-width: 760px; }
+.faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 0 20px; }
+.faq summary { cursor: pointer; padding: 16px 0; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--ice); font-size: 1.3rem; line-height: 1; }
+.faq details[open] summary::after { content: "\2212"; }
+.faq details p { padding-bottom: 18px; color: var(--muted); }
+
+.contact { text-align: center; display: grid; gap: 22px; justify-items: center; }
+.contact h2 { font-size: clamp(2.2rem, 6vw, 4rem); max-width: 14ch; }
+.contact p { color: var(--muted); max-width: 46ch; }
+footer { padding-block: 36px 48px; color: var(--muted); font-size: 0.85rem; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--line); }
+
+.owner { margin-bottom: 28px; border: 1px dashed var(--hot); border-radius: 16px; padding: 20px; display: grid; gap: 14px; }
+.owner.notice { border-color: var(--line); }
+.owner-bar { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.owner button { font: inherit; cursor: pointer; color: var(--fg); }
+.owner button.btn.primary { color: #1d0e05; }
+.owner button:disabled { opacity: 0.45; cursor: default; }
+.owner .note { margin: 0; }
+.owner input[type="text"] { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; width: 100%; }
+.owner select { background: var(--bg); padding: 8px 12px; }
+.extras { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.ex { border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: grid; gap: 8px; align-content: start; }
+.ex small { color: var(--muted); }
+.obtns { display: flex; gap: 6px; flex-wrap: wrap; }
+.sm { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; font-size: 0.85rem; }
+.sm.on { border-color: var(--ice); color: var(--ice); }
+button.reel.empty { font: inherit; color: var(--fg); cursor: pointer; width: 100%; background: color-mix(in srgb, var(--ice) 6%, transparent); border-color: var(--ice); transition: background .2s; }
+button.reel.empty:hover { background: color-mix(in srgb, var(--ice) 14%, transparent); }
+button.reel.empty b { color: var(--ice); font-size: 1.05rem; }
+
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr; gap: 40px; padding-block: 24px 48px; }
+  .cmp, .brief { grid-template-columns: 1fr; gap: 32px; }
+  .step { border-left: 0; border-top: 1px solid var(--line); }
+  .step:first-child { border-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .phone .bar i, .aurora { animation: none; } html { scroll-behavior: auto; } .btn { transition: none; } }
+.progress { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--ice), var(--hot)); transform-origin: 0 50%; transform: scaleX(0); z-index: 20; pointer-events: none; }
+.rotline { margin-top: 14px; font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; }
+#rot { display: inline-block; color: var(--hot); transition: opacity .25s, transform .25s; }
+#rot.out { opacity: 0; transform: translateY(6px); }
+.hero { position: relative; }
+.hero::before { content: ""; position: absolute; inset: -40px -20px; background: radial-gradient(360px circle at var(--mx, 72%) var(--my, 30%), rgba(126, 232, 199, 0.10), transparent 60%); pointer-events: none; z-index: -1; }
+.marquee { overflow: hidden; border-block: 1px solid var(--line); margin-bottom: 72px; padding-block: 14px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee .track { display: flex; width: max-content; font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.marquee .track span { white-space: nowrap; padding-inline: 22px; }
+.marquee .track span::after { content: "\2726"; margin-left: 44px; color: var(--hot); }
+.timeline { position: relative; }
+.playhead { position: absolute; top: 10px; bottom: 10px; left: 72px; width: 2px; background: var(--hot); box-shadow: 0 0 12px var(--hot); pointer-events: none; }
+@keyframes slide { to { transform: translateX(-50%); } }
+@keyframes float { 50% { transform: translateY(-10px); } }
+@keyframes scan { from { left: 72px; } to { left: calc(100% - 24px); } }
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes grow { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: no-preference) {
+  .marquee .track { animation: slide 30s linear infinite; }
+  .marquee:hover .track { animation-play-state: paused; }
+  .phone { animation: float 6s ease-in-out infinite; }
+  .playhead { animation: scan 7s linear infinite; }
+  .card, .pane { transition: transform .25s, border-color .25s; }
+  .card:hover, .pane:hover { transform: translateY(-4px); border-color: var(--ice); }
+  @supports (animation-timeline: view()) {
+    .sec-head, .card, .step, .pane, .faq details, .cmp > *, .chips, .brief > *, .contact > * { animation: rise linear backwards; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  }
+  @supports (animation-timeline: scroll()) {
+    .progress { animation: grow linear both; animation-timeline: scroll(root); }
+  }
+}
+.play { display: grid; grid-template-columns: 1fr minmax(0, 300px); gap: 48px; align-items: center; }
+.play > * { min-width: 0; }
+.pgctl { display: grid; gap: 10px; margin-top: 8px; }
+.fxbtn { font: inherit; text-align: left; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; cursor: pointer; display: flex; justify-content: space-between; gap: 12px; align-items: center; transition: border-color .2s; }
+.fxbtn span { display: grid; }
+.fxbtn small { color: var(--muted); font-size: 0.85rem; }
+.fxbtn::after { content: "Off"; font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; flex: none; }
+.fxbtn[aria-pressed="true"] { border-color: var(--ice); }
+.fxbtn[aria-pressed="true"]::after { content: "On"; color: #0a1a21; background: var(--ice); border-color: var(--ice); }
+.pgmeta { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-top: 18px; color: var(--muted); font-size: 0.92rem; }
+.pgmeta button { font: inherit; font-weight: 700; cursor: pointer; }
+.pg { position: relative; width: 100%; aspect-ratio: 9 / 16; border-radius: 26px; overflow: hidden; border: 2px solid var(--line); background: #07141a; box-shadow: 0 0 0 6px var(--surface), 0 30px 80px rgba(126, 232, 199, 0.14); }
+.pg .scene { position: absolute; inset: -8%; background: radial-gradient(circle at 30% 25%, #6a7f86, transparent 55%), linear-gradient(160deg, #58626a, #2c3a40 60%, #1e2a2f); filter: saturate(0.45) contrast(0.9) brightness(0.95); transition: filter .5s; }
+.pg .prod { position: absolute; left: 50%; top: 46%; width: 34%; aspect-ratio: 1 / 2.2; transform: translate(-50%, -50%); border-radius: 18px 18px 12px 12px; background: linear-gradient(160deg, #e9f5f2, #9fb7b3); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4); }
+.pg .prod::before { content: ""; position: absolute; left: 30%; right: 30%; top: -9%; height: 10%; border-radius: 4px; background: #ff9d6c; }
+.pg.grade .scene { filter: saturate(1.35) contrast(1.12) brightness(1.05); }
+.pg.zoom .scene { transform: scale(1.15); }
+.pg .hookt, .pg .capt { opacity: 0; transition: opacity .3s; position: absolute; left: 14px; right: 14px; text-align: center; font-family: var(--font-display); font-weight: 800; text-transform: uppercase; }
+.pg .hookt { top: 18px; font-size: 1.35rem; }
+.pg .hookt span { background: var(--hot); color: #1d0e05; padding: 0 8px; border-radius: 6px; }
+.pg .capt { bottom: 56px; font-size: 1.15rem; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6); }
+.pg .capt b { color: #fff; }
+.pg.hook .hookt, .pg.cap .capt { opacity: 1; }
+.pg .flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+.pg.beat .flash { opacity: 0.12; }
+
+.hooks { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+.flip { font: inherit; color: var(--fg); background: none; border: 0; padding: 0; cursor: pointer; perspective: 900px; text-align: left; min-width: 0; }
+.flip .inner { position: relative; display: grid; min-height: 210px; transition: transform .6s; transform-style: preserve-3d; }
+.flip .face { grid-area: 1 / 1; -webkit-backface-visibility: hidden; backface-visibility: hidden; border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: grid; gap: 10px; align-content: start; background: var(--surface); }
+.flip .face p { color: var(--muted); font-size: 0.95rem; }
+.flip .back { transform: rotateY(180deg); border-color: var(--hot); background: color-mix(in srgb, var(--hot) 10%, var(--surface)); }
+.flip .back q { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; line-height: 1.25; quotes: none; }
+.flip .hint { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ice); }
+.flip[aria-pressed="true"] .inner { transform: rotateY(180deg); }
+@media (hover: hover) { .flip:hover .inner { transform: rotateY(180deg); } }
+
+.float-cta { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 15; padding: 12px 22px; border-radius: 999px; background: var(--hot); color: #1d0e05; font-weight: 700; text-decoration: none; box-shadow: 0 8px 30px rgba(255, 157, 108, 0.45); }
+@keyframes showcta { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+@keyframes pgdrift { from { transform: scale(1); } to { transform: scale(1.04); } }
+@keyframes punch { 0%, 60% { transform: scale(1); } 70%, 100% { transform: scale(1.22); } }
+@keyframes beat { 0% { opacity: 0.35; } 30%, 100% { opacity: 0; } }
+@keyframes hl { 0%, 33% { color: var(--ice); } 34%, 100% { color: #fff; } }
+@media (prefers-reduced-motion: no-preference) {
+  .pg .scene { animation: pgdrift 8s ease-in-out infinite alternate; }
+  .pg.zoom .scene { animation: punch 2.4s ease-in-out infinite; }
+  .pg.beat .flash { animation: beat 1.2s ease-out infinite; }
+  .pg .capt b { animation: hl 1.8s infinite; }
+  .pg .capt b:nth-child(2) { animation-delay: .6s; } .pg .capt b:nth-child(3) { animation-delay: 1.2s; }
+  @supports (animation-timeline: scroll()) {
+    .float-cta { animation: showcta linear both; animation-timeline: scroll(root); animation-range: 300px 520px; }
+  }
+}
+@media (max-width: 800px) { .play { grid-template-columns: 1fr; gap: 32px; } .pg { max-width: 300px; margin-inline: auto; } }
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <div class="progress" aria-hidden="true"></div>
+  <a class="float-cta" href="https://www.upwork.com/freelancers/~01851a2e02042d473b" target="_blank" rel="noopener">Hire me</a>
+  <nav>
+    <a class="logo" href="#top">Ufaq<span>.</span>edits</a>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#ai">AI process</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Hire me</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero" id="top">
+    <div>
+      <span class="label">UGC &amp; short-form video editor</span>
+      <h1>Ads people <em>don't skip.</em></h1>
+      <p class="lead">I edit UGC-style ads for TikTok and Instagram Reels, built around the first three seconds, paced for retention, and cut to get the click.</p>
+      <p class="rotline">I cut <b id="rot" data-dyn>TikTok ads</b> that sell.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://www.upwork.com/freelancers/~01851a2e02042d473b" target="_blank" rel="noopener">Hire me on Upwork</a>
+        <a class="btn ghost" href="#work">See the work</a>
+      </div>
+      <div class="meta">
+        <span><b>24–48 hrs</b> typical turnaround</span>
+        <span><b>30+ hrs/week</b> available</span>
+      </div>
+    </div>
+    <div class="phonecol">
+      <div class="phone" id="phone" data-dyn role="img" aria-label="Sample vertical ad frame with captions">
+        <div class="glow"></div>
+        <div class="hook"><span>HOOK 0:00–0:03</span><span>9:16</span></div>
+        <div class="cap"><span>Wait for</span><br>the ending</div>
+        <div class="bar"><i></i></div>
+      </div>
+      <p class="introcap" id="introcap" data-dyn></p>
+    </div>
+  </header>
+
+  <div class="marquee" aria-hidden="true"><div class="track"><span>TikTok Ads</span><span>Instagram Reels</span><span>YouTube Shorts</span><span>UGC Ads</span><span>AI Video</span><span>Captions &amp; Masking</span><span>Sound Design</span><span>Ad Variations</span><span>TikTok Ads</span><span>Instagram Reels</span><span>YouTube Shorts</span><span>UGC Ads</span><span>AI Video</span><span>Captions &amp; Masking</span><span>Sound Design</span><span>Ad Variations</span></div></div>
+
+  <div class="timeline" aria-label="How a short ad is structured on the timeline">
+    <i class="playhead" aria-hidden="true"></i>
+    <div class="tr"><span class="tn">V1</span><div class="row"><div class="cl h">Hook</div><div class="cl b">Problem → product demo → proof</div><div class="cl c">CTA</div><div class="cl g">End card</div></div></div>
+    <div class="tr"><span class="tn">CAP</span><div class="row"><div class="cl b" style="flex:1;background:#1c4450;color:#eefaf6">Word-by-word captions, safe-zone aware</div></div></div>
+    <div class="tr"><span class="tn">A1</span><div class="row"><div class="cl b" style="flex:1;background:#1c4450;color:#eefaf6">Voiceover · music ducking · sound effects on beats</div></div></div>
+  </div>
+
+  <section id="services">
+    <div class="sec-head">
+      <span class="label">What I do</span>
+      <h2>Four things, done fast.</h2>
+      <p>Pick one or combine them. Every video is cut for vertical, sound-off viewing first.</p>
+    </div>
+    <div class="cards">
+      <article class="card"><span class="tag">Core</span><h3>UGC-style ads</h3><p>Creator footage cut so it feels native to the feed, with a strong hook, clear offer and a call to action that fits the platform.</p></article>
+      <article class="card"><span class="tag">Core</span><h3>TikTok &amp; Reels edits</h3><p>Trend-aware pacing, jump cuts, captions, sound design and transitions that keep people watching to the end.</p></article>
+      <article class="card"><span class="tag">AI</span><h3>AI video generation</h3><p>Product visuals and scenes generated from a script, then edited with captions and masking so they sit inside a real ad.</p></article>
+      <article class="card"><span class="tag">Ads</span><h3>Ad variations</h3><p>Several hooks and cuts of one concept, so you can test what performs on Meta and TikTok without reshooting.</p></article>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="sec-head">
+      <span class="label">Selected work</span>
+      <h2>Sample reels.</h2>
+      <p>Filter by style, and switch to feed view to see each ad the way a customer would scroll past it.</p>
+    </div>
+    <div class="tabs" id="tabs" data-dyn></div>
+    <div class="reels" id="reels" data-dyn></div>
+    <p class="note">New to Upwork, not to editing. Ask for a sample in your category and you will get one.</p>
+  </section>
+
+  <section id="hooks">
+    <div class="sec-head">
+      <span class="label">Hook library</span>
+      <h2>Four ways to open an ad.</h2>
+      <p>The first three seconds decide everything. Tap or hover a card to see an example line.</p>
+    </div>
+    <div class="hooks">
+      <button type="button" class="flip" aria-pressed="false"><span class="inner"><span class="face front"><span class="hint">Hook 1</span><h3>The question</h3><p>Name the viewer's problem in one line.</p></span><span class="face back"><span class="hint">Example</span><q>Still fighting [problem] every morning?</q><p>Opens a loop the viewer wants closed.</p></span></span></button>
+      <button type="button" class="flip" aria-pressed="false"><span class="inner"><span class="face front"><span class="hint">Hook 2</span><h3>Result first</h3><p>Show the outcome, then rewind.</p></span><span class="face back"><span class="hint">Example</span><q>14 days later.</q><p>The payoff comes first, so the viewer stays for how.</p></span></span></button>
+      <button type="button" class="flip" aria-pressed="false"><span class="inner"><span class="face front"><span class="hint">Hook 3</span><h3>The POV</h3><p>Put the viewer inside the moment.</p></span><span class="face back"><span class="hint">Example</span><q>POV: you finally found one that works.</q><p>Feels native to the feed and easy to relate to.</p></span></span></button>
+      <button type="button" class="flip" aria-pressed="false"><span class="inner"><span class="face front"><span class="hint">Hook 4</span><h3>The callout</h3><p>Speak straight to who it's for.</p></span><span class="face back"><span class="hint">Example</span><q>If you run Meta ads, watch this.</q><p>Filters for the right viewer in two seconds.</p></span></span></button>
+    </div>
+  </section>
+
+  <section id="ai">
+    <div class="sec-head">
+      <span class="label">AI video process</span>
+      <h2>From script to finished ad.</h2>
+      <p>Generated scenes are only the raw material. The edit is what makes them feel like a real ad.</p>
+    </div>
+    <div class="aisteps">
+      <div class="pane">
+        <span class="label">1 · Script</span>
+        <pre class="script">SAMPLE SCRIPT
+HOOK 0-3s   "Your skin isn't dry. Your cleanser is."
+DEMO 3-12s  pour, lather, rinse
+PROOF 12-20s  glow close-up
+CTA 20-25s  "Try it for 14 days"</pre>
+        <p>Every scene is planned around a hook, a demo, proof and one clear call to action.</p>
+      </div>
+      <div class="pane">
+        <span class="label">2 · Generate</span>
+        <div class="clips"><div class="clip">Clip 1 · hook</div><div class="clip">Clip 2 · demo</div><div class="clip">Clip 3 · proof</div><div class="clip">Clip 4 · cta</div></div>
+        <p>Scenes made in Higgsfield and Google Flow from the script, then picked and trimmed.</p>
+      </div>
+      <div class="pane">
+        <span class="label">3 · Edit</span>
+        <div id="aifinal" data-dyn><div class="mini"><span class="capn">Final cut</span><small>Captions + masking + sound</small></div></div>
+        <p>Captions, masking, color and sound added so it plays like a real UGC ad.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="sec-head">
+      <span class="label">How we work</span>
+      <h2>Brief to delivery in a day or two.</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="t">Step 1</span><h3>Brief</h3><p>Send the footage, the offer and a reference ad you like.</p></div>
+      <div class="step"><span class="t">Step 2</span><h3>First cut</h3><p>A full rough cut with hook, captions and music, usually within 24 hours.</p></div>
+      <div class="step"><span class="t">Step 3</span><h3>Revisions</h3><p>One round of changes, made quickly, until it reads the way you want.</p></div>
+      <div class="step"><span class="t">Step 4</span><h3>Delivery</h3><p>Exports sized for TikTok, Reels and Shorts, ready to upload.</p></div>
+    </div>
+  </section>
+
+  <section id="tools">
+    <div class="sec-head">
+      <span class="label">Skills and tools</span>
+      <h2>What's in the kit.</h2>
+    </div>
+    <div class="chips">
+      <span class="chip">Video Editing</span><span class="chip">UGC</span><span class="chip">Short Video Ads</span>
+      <span class="chip">TikTok Ads</span><span class="chip">Instagram Marketing</span><span class="chip">Social Media Advertising</span>
+      <span class="chip">Amazon Marketing</span><span class="chip">AI Video Generation</span><span class="chip">AI Content Creation</span>
+      <span class="chip">CapCut</span><span class="chip">Adobe After Effects</span><span class="chip">Higgsfield</span><span class="chip">Google Flow</span>
+    </div>
+  </section>
+
+  <section id="brief">
+    <div class="brief">
+      <div class="sec-head" style="margin-bottom:0">
+        <span class="label">Start a project</span>
+        <h2>Tell me what you need.</h2>
+        <p>Answer three questions and get a ready-to-send message. Copy it, then paste it into a message on my Upwork profile.</p>
+      </div>
+      <form class="fields" id="brief-form" autocomplete="off">
+        <label for="bf-product">What are you selling?<input id="bf-product" type="text" placeholder="For example: a vitamin C serum"></label>
+        <label for="bf-platform">Where will the ad run?
+          <select id="bf-platform"><option>TikTok</option><option>Instagram Reels</option><option>YouTube Shorts</option><option>Meta ads</option></select></label>
+        <label for="bf-deadline">When do you need it?
+          <select id="bf-deadline"><option>within 24–48 hours</option><option>this week</option><option>with a flexible deadline</option></select></label>
+        <label for="bf-out">Your message<textarea id="bf-out" readonly></textarea></label>
+        <div class="acts">
+          <button class="btn primary" type="button" id="bf-copy">Copy message</button>
+          <a class="btn ghost" href="https://www.upwork.com/freelancers/~01851a2e02042d473b" target="_blank" rel="noopener">Open my Upwork profile</a>
+          <span id="bf-status" role="status" data-dyn></span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="sec-head">
+      <span class="label">Questions</span>
+      <h2>Before you hire me.</h2>
+    </div>
+    <div class="faq">
+      <details><summary>How fast do you deliver?</summary><p>Most projects are turned around in 24–48 hours. Larger bundles are agreed with you before I start.</p></details>
+      <details><summary>How many revisions are included?</summary><p>One round of changes is included in every package, and more can be agreed if the project needs it.</p></details>
+      <details><summary>What do I need to send you?</summary><p>Your raw clips or product shots, a script or the offer, and a reference ad you like. If you have no footage yet, I can build the ad with AI-generated scenes.</p></details>
+      <details><summary>Which formats do you export?</summary><p>Vertical 9:16 at 1080×1920 for TikTok, Reels and Shorts. Square and widescreen versions are available on request.</p></details>
+      <details><summary>How do payments work?</summary><p>Everything goes through Upwork, so your payment is handled by the platform.</p></details>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact">
+      <span class="label">Ready when you are</span>
+      <h2>Let's make your next ad.</h2>
+      <p>Message me on Upwork with your product and the platform you're running on, and I'll reply with a plan and a timeline.</p>
+      <a class="btn primary" href="https://www.upwork.com/freelancers/~01851a2e02042d473b" target="_blank" rel="noopener">View my Upwork profile</a>
+    </div>
+  </section>
+
+  <footer><span>Ufaq Abid · UGC &amp; AI video editor</span></footer>
+</div>
+<div class="aurora" aria-hidden="true"></div>
+<script type="application/json" id="reel-data">{"hero":"ad-1","intro":"","ai":"","slots":[{"id":"ad-1","title":"Make video in 9 16 4bbe69ff"}]}</script>
+<script id="page-js">
+(function () {
+  var N = 15;
+  var CATS = ["UGC", "Reels", "AI"];
+  var PLACEHOLDERS = [
+    { title: "UGC product ad", cat: "UGC", note: "Example: the hook lands in the first 1.5 seconds, before the scroll." },
+    { title: "Reels / TikTok edit", cat: "Reels", note: "Example: a cut every 1.2 seconds keeps people watching through the middle." },
+    { title: "AI product visual", cat: "AI", note: "Example: AI scenes plus captions and masking so it feels like a real ad." }
+  ];
+  var state;
+  try { state = JSON.parse(document.getElementById("reel-data").textContent); } catch (e) { state = {}; }
+  if (!state || typeof state !== "object") state = {};
+  state.hero = state.hero || ""; state.intro = state.intro || ""; state.ai = state.ai || "";
+  state.slots = Array.isArray(state.slots) ? state.slots.slice(0, N) : [];
+  while (state.slots.length < N) state.slots.push(null);
+
+  var DYN = {};
+  ["reels", "phone", "introcap", "tabs", "aifinal", "bf-status", "rot"].forEach(function (id) { DYN[id] = document.getElementById(id).innerHTML; });
+  var reelsEl = document.getElementById("reels");
+  var phone = document.getElementById("phone");
+  var cat = "all", feed = false, previewing = true, owner = false;
+
+  function $(id) { return document.getElementById(id); }
+  function blob(id) { return "videos/" + id + ".mp4"; }
+  function filled() { return state.slots.filter(Boolean); }
+  function items() { var f = filled(); return f.length ? f : PLACEHOLDERS; }
+  function playIt(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  function loopVideo(id, controls) {
+    var v = document.createElement("video");
+    v.src = blob(id); v.muted = true; v.loop = true; v.playsInline = true;
+    if (controls) { v.controls = true; v.preload = "metadata"; } else { v.autoplay = true; v.preload = "auto"; }
+    return v;
+  }
+
+  function videoFig(r, caption) {
+    var el = document.createElement("figure");
+    el.className = "reel vid";
+    var v = loopVideo(r.id, true);
+    v.addEventListener("play", function () {
+      document.querySelectorAll("#reels video").forEach(function (o) { if (o !== v) o.pause(); });
+    });
+    el.appendChild(v);
+    if (caption) { var c = document.createElement("figcaption"); c.textContent = r.title || ""; el.appendChild(c); }
+    var fx = document.createElement("div"); fx.className = "fx";
+    fx.innerHTML = '<div class="rail"><i>♥</i><i>…</i><i>➤</i></div><div class="who"><b>@yourbrand</b><br><span></span></div>';
+    fx.querySelector("span").textContent = r.title || "";
+    el.appendChild(fx);
+    return el;
+  }
+  function whyEl(text) {
+    if (!text) return null;
+    var p = document.createElement("p"); p.className = "why";
+    var b = document.createElement("b"); b.textContent = "Why it works";
+    p.appendChild(b); p.appendChild(document.createTextNode(text));
+    return p;
+  }
+
+  function renderTabs() {
+    var t = $("tabs"); t.innerHTML = "";
+    if (!previewing) return;
+    var all = items();
+    ["all"].concat(CATS).forEach(function (c) {
+      var n = c === "all" ? all.length : all.filter(function (x) { return x.cat === c; }).length;
+      var b = document.createElement("button"); b.type = "button"; b.className = "tab";
+      b.textContent = c === "all" ? "All" : c; b.disabled = n === 0;
+      b.setAttribute("aria-pressed", String(cat === c));
+      b.addEventListener("click", function () { cat = c; renderPublic(); });
+      t.appendChild(b);
+    });
+    if (filled().length) {
+      var fb = document.createElement("button"); fb.type = "button"; fb.className = "tab feedbtn";
+      fb.textContent = "Feed view"; fb.setAttribute("aria-pressed", String(feed));
+      fb.addEventListener("click", function () { feed = !feed; renderPublic(); });
+      t.appendChild(fb);
+    }
+  }
+  function renderPublic() {
+    previewing = true;
+    reelsEl.innerHTML = ""; reelsEl.className = "reels" + (feed ? " feed" : "");
+    items().filter(function (x) { return cat === "all" || x.cat === cat; }).forEach(function (r) {
+      var w = document.createElement("div"); w.className = "rcard";
+      if (r.id) {
+        var fig = videoFig(r, true); w.appendChild(fig);
+        if (window.matchMedia && matchMedia("(hover: hover)").matches) {
+          var hv = fig.querySelector("video"), started = false;
+          fig.addEventListener("mouseenter", function () { if (hv.paused) { started = true; playIt(hv); } });
+          fig.addEventListener("mouseleave", function () { if (started) { hv.pause(); started = false; } });
+        }
+      }
+      else {
+        var e = document.createElement("div"); e.className = "reel"; e.innerHTML = "<b></b><span>Sample reel coming soon</span>";
+        e.querySelector("b").textContent = r.title; w.appendChild(e);
+      }
+      var y = whyEl(r.note); if (y) w.appendChild(y);
+      reelsEl.appendChild(w);
+    });
+    renderTabs();
+  }
+
+  function renderHero() {
+    var id = state.intro;
+    if (!id) { var h = filled().filter(function (r) { return r.id === state.hero; })[0]; id = h ? h.id : ""; }
+    if (!id) { phone.innerHTML = DYN.phone; $("introcap").textContent = ""; return; }
+    phone.innerHTML = "";
+    var v = loopVideo(id, false); phone.appendChild(v); playIt(v);
+    var s = document.createElement("button"); s.type = "button"; s.className = "sound"; s.textContent = "Sound on";
+    s.addEventListener("click", function () { v.muted = !v.muted; s.textContent = v.muted ? "Sound on" : "Sound off"; });
+    phone.appendChild(s);
+    $("introcap").textContent = state.intro ? "Meet Ufaq" : "";
+  }
+  function renderAI() {
+    var a = $("aifinal");
+    if (!state.ai) { a.innerHTML = DYN.aifinal; return; }
+    a.innerHTML = ""; var m = document.createElement("div"); m.className = "mini";
+    var v = loopVideo(state.ai, true); v.autoplay = false; m.appendChild(v); a.appendChild(m);
+  }
+
+  function briefText() {
+    var p = $("bf-product").value.trim() || "my product";
+    return "Hi Ufaq, I need a short video ad for " + p + ", to run on " + $("bf-platform").value + ". I need it " + $("bf-deadline").value + ". I will share my footage or a reference ad. Could you send me a quote?";
+  }
+  function updBrief() { $("bf-out").value = briefText(); }
+  ["bf-product", "bf-platform", "bf-deadline"].forEach(function (id) { $(id).addEventListener("input", updBrief); });
+  $("brief-form").addEventListener("submit", function (e) { e.preventDefault(); });
+  $("bf-copy").addEventListener("click", function () {
+    var out = $("bf-out"), st = $("bf-status");
+    function manual() { out.focus(); out.select(); st.textContent = "Select the text and copy it."; }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(out.value).then(function () { st.textContent = "Copied."; }).catch(manual);
+      } else { manual(); }
+    } catch (e) { manual(); }
+  });
+  updBrief();
+
+  function buildDoc() {
+    var wrap = $("wrap").cloneNode(true);
+    Object.keys(DYN).forEach(function (id) { var e = wrap.querySelector("#" + id); if (e) e.innerHTML = DYN[id]; });
+    wrap.querySelector("#reels").className = "reels";
+    wrap.querySelector("#rot").className = "";
+    Array.prototype.forEach.call(wrap.querySelectorAll("#pgctl [aria-pressed], .flip"), function (e) { e.setAttribute("aria-pressed", "false"); });
+    wrap.querySelector(".hero").removeAttribute("style");
+    Array.prototype.forEach.call(wrap.querySelectorAll("details[open]"), function (d) { d.removeAttribute("open"); });
+    Array.prototype.forEach.call(wrap.querySelectorAll("[data-owner]"), function (n) { n.remove(); });
+    var json = JSON.stringify(state).replace(/</g, "\\u003c");
+    var css = $("page-css").textContent;
+    var js = $("page-js").textContent;
+    return "<!doctype html><html><head><meta charset=utf8><meta name=viewport content=\"width=device-width,initial-scale=1,viewport-fit=cover\"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>"
+      + "<title>Ufaq Abid Portfolio</title><meta name=\"claude:viewport-fit-sides\" content=\"cover\">"
+      + "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap\">"
+      + "<style id=\"page-css\">" + css + "</style>"
+      + wrap.outerHTML + "<div class=\"aurora\" aria-hidden=\"true\"></div>"
+      + "<script type=\"application/json\" id=\"reel-data\">" + json + "<\/script>"
+      + "<script id=\"page-js\">" + js + "<\/script></body></html>";
+  }
+
+  function notice(text) {
+    var box = document.createElement("div"); box.className = "owner notice"; box.setAttribute("data-owner", "");
+    var p = document.createElement("p"); p.className = "note"; p.textContent = text; box.appendChild(p);
+    reelsEl.parentNode.insertBefore(box, $("tabs"));
+  }
+
+  function buildOwner(assets, artifact) {
+    var box = document.createElement("div"); box.className = "owner"; box.setAttribute("data-owner", "");
+    box.innerHTML = '<div class="owner-bar"><button type="button" class="btn primary" id="addBtn">+ Add videos</button><button type="button" class="btn ghost" id="viewBtn">Preview as client</button><button type="button" class="btn ghost" id="saveBtn" disabled>Save changes</button><span id="ownerMsg" role="status"></span></div>'
+      + '<p class="note">Only you see this box. Upload an MP4 or WebM (up to 20 MB) into any numbered box below, then press Save changes.</p>'
+      + '<div class="extras" id="extras"></div>'
+      + '<input type="file" id="fileIn" accept="video/mp4,video/webm" multiple hidden>';
+    reelsEl.parentNode.insertBefore(box, $("tabs"));
+    var addBtn = box.querySelector("#addBtn"), viewBtn = box.querySelector("#viewBtn"), saveBtn = box.querySelector("#saveBtn"), msg = box.querySelector("#ownerMsg"), fileIn = box.querySelector("#fileIn"), extrasEl = box.querySelector("#extras");
+    var pending = null;
+    function say(t) { msg.textContent = t; }
+    function dirty() { saveBtn.disabled = false; }
+    function pick(multi, cb) { pending = cb; fileIn.multiple = multi; fileIn.click(); }
+    function check(f) {
+      if (!/^video\/(mp4|webm)$/.test(f.type)) { say(f.name + " is not MP4 or WebM. Export it as MP4 and try again."); return false; }
+      if (f.size > 20 * 1024 * 1024) { say(f.name + " is over 20 MB. Export it at 720p and try again."); return false; }
+      return true;
+    }
+    async function up(f) {
+      if (!check(f)) return null;
+      say("Uploading " + f.name + "...");
+      try { return await assets.upload(f, { type: f.type }); }
+      catch (e) { say("Could not upload " + f.name + (e && e.code ? " (" + e.code + ")." : ".")); return null; }
+    }
+    var EXTRAS = [
+      { label: "Intro video (top phone)", get: function () { return state.intro; }, set: function (v) { state.intro = v; renderHero(); } },
+      { label: "AI final ad", get: function () { return state.ai; }, set: function (v) { state.ai = v; renderAI(); } }
+    ];
+    function drawExtras() {
+      extrasEl.innerHTML = "";
+      EXTRAS.forEach(function (ex) {
+        var d = document.createElement("div"); d.className = "ex";
+        var l = document.createElement("b"); l.textContent = ex.label;
+        var s = document.createElement("small"); s.textContent = ex.get() ? "Added" : "Not added yet";
+        var b = document.createElement("div"); b.className = "obtns";
+        var u = document.createElement("button"); u.type = "button"; u.className = "sm"; u.textContent = ex.get() ? "Replace" : "Upload";
+        u.addEventListener("click", function () { pick(false, async function (files) { var r = await up(files[0]); if (r) { ex.set(r.id); dirty(); drawExtras(); say("Added."); } }); });
+        b.appendChild(u);
+        if (ex.get()) { var c = document.createElement("button"); c.type = "button"; c.className = "sm"; c.textContent = "Clear"; c.addEventListener("click", function () { ex.set(""); dirty(); drawExtras(); }); b.appendChild(c); }
+        d.appendChild(l); d.appendChild(s); d.appendChild(b); extrasEl.appendChild(d);
+      });
+    }
+
+    function draw() {
+      previewing = false; $("tabs").innerHTML = "";
+      reelsEl.innerHTML = ""; reelsEl.className = "reels";
+      state.slots.forEach(function (r, i) {
+        var w = document.createElement("div"); w.className = "slotwrap";
+        if (r) {
+          w.appendChild(videoFig(r, false));
+          var inp = document.createElement("input"); inp.type = "text"; inp.id = "title-" + i; inp.value = r.title || ""; inp.setAttribute("aria-label", "Title for box " + (i + 1));
+          inp.addEventListener("input", function () { r.title = inp.value; dirty(); });
+          w.appendChild(inp);
+          var sel = document.createElement("select"); sel.id = "cat-" + i; sel.setAttribute("aria-label", "Style for box " + (i + 1));
+          [["", "No style"], ["UGC", "UGC"], ["Reels", "Reels"], ["AI", "AI"]].forEach(function (o) { var op = document.createElement("option"); op.value = o[0]; op.textContent = o[1]; if ((r.cat || "") === o[0]) op.selected = true; sel.appendChild(op); });
+          sel.addEventListener("change", function () { r.cat = sel.value; dirty(); });
+          w.appendChild(sel);
+          var note = document.createElement("input"); note.type = "text"; note.id = "note-" + i; note.value = r.note || ""; note.placeholder = "Why this ad works (one line)"; note.setAttribute("aria-label", "Why it works for box " + (i + 1));
+          note.addEventListener("input", function () { r.note = note.value; dirty(); });
+          w.appendChild(note);
+          var b = document.createElement("div"); b.className = "obtns";
+          var add = function (label, fn, on) { var x = document.createElement("button"); x.type = "button"; x.className = "sm" + (on ? " on" : ""); x.textContent = label; x.addEventListener("click", fn); b.appendChild(x); };
+          add(state.hero === r.id ? "In top phone" : "Use in top phone", function () { state.hero = state.hero === r.id ? "" : r.id; dirty(); renderHero(); draw(); }, state.hero === r.id);
+          add("Replace", function () { pick(false, async function (files) { var res = await up(files[0]); if (res) { var old = state.slots[i]; state.slots[i] = { id: res.id, title: old.title, cat: old.cat, note: old.note }; if (state.hero === old.id) state.hero = res.id; dirty(); renderHero(); draw(); say("Replaced."); } }); });
+          add("Earlier", function () { swap(i, i - 1); });
+          add("Later", function () { swap(i, i + 1); });
+          add("Remove", function () { if (state.hero === r.id) state.hero = ""; state.slots[i] = null; dirty(); renderHero(); draw(); });
+          w.appendChild(b);
+        } else {
+          var e = document.createElement("button"); e.type = "button"; e.className = "reel empty";
+          e.innerHTML = "<b>+ Upload video</b><span></span>"; e.querySelector("span").textContent = "Box " + (i + 1);
+          e.addEventListener("click", function () { pick(false, function (files) { put(i, files[0]); }); });
+          w.appendChild(e);
+        }
+        reelsEl.appendChild(w);
+      });
+    }
+    function swap(i, j) {
+      if (j < 0 || j >= N) return;
+      var t = state.slots[i]; state.slots[i] = state.slots[j]; state.slots[j] = t; dirty(); draw();
+    }
+    async function put(i, f) {
+      var res = await up(f); if (!res) return false;
+      state.slots[i] = { id: res.id, title: f.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " "), cat: "", note: "" };
+      if (!state.hero) state.hero = res.id;
+      dirty(); renderHero(); draw(); say("Added " + f.name + "."); return true;
+    }
+
+    addBtn.addEventListener("click", function () {
+      pick(true, async function (files) {
+        for (var k = 0; k < files.length; k++) {
+          var free = state.slots.indexOf(null);
+          if (free < 0) { say("All " + N + " boxes are full. Remove one first."); break; }
+          await put(free, files[k]);
+        }
+        say("Done. Press Save changes to publish.");
+      });
+    });
+    viewBtn.addEventListener("click", function () {
+      if (previewing) { draw(); viewBtn.textContent = "Preview as client"; } else { renderPublic(); viewBtn.textContent = "Back to editing"; }
+    });
+    fileIn.addEventListener("change", function () {
+      var files = Array.prototype.slice.call(fileIn.files); fileIn.value = "";
+      var cb = pending; pending = null;
+      if (files.length && cb) cb(files);
+    });
+    saveBtn.addEventListener("click", async function () {
+      saveBtn.disabled = true; say("Saving...");
+      try { await artifact.publish(buildDoc()); say("Saved."); }
+      catch (e) {
+        if (e && e.code === "conflict") { say("The page was updated elsewhere. Reloading."); return; }
+        say(e && (e.code === "not_writer" || e.code === "not_granted") ? "This view is read-only, so changes cannot be saved." : "Could not save. Try again.");
+        saveBtn.disabled = false;
+      }
+    });
+    drawExtras(); draw();
+  }
+
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce) {
+    var hero = document.querySelector(".hero");
+    hero.addEventListener("pointermove", function (e) {
+      var b = hero.getBoundingClientRect();
+      hero.style.setProperty("--mx", (e.clientX - b.left) + "px"); hero.style.setProperty("--my", (e.clientY - b.top) + "px");
+    });
+    var words = ["TikTok ads", "Instagram Reels", "UGC videos", "AI product visuals"], wi = 0, rot = $("rot");
+    setInterval(function () {
+      rot.className = "out";
+      setTimeout(function () { wi = (wi + 1) % words.length; rot.textContent = words[wi]; rot.className = ""; }, 260);
+    }, 2600);
+  }
+
+  var canHover = window.matchMedia && matchMedia("(hover: hover)").matches;
+  Array.prototype.forEach.call(document.querySelectorAll(".flip"), function (b) {
+    b.addEventListener("click", function () { if (!canHover) b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"); });
+  });
+
+  renderPublic(); renderHero(); renderAI();
+  var wantsEdit = location.hash === "#edit";
+  function unavailable() { if (wantsEdit) notice("Editing is not available in this view. Open this page in your browser at claude.ai while signed in to the account that owns it."); }
+  try {
+    if (window.claude && window.claude.use) {
+      Promise.all([window.claude.use("assets"), window.claude.use("artifact")]).then(function (r) {
+        if (r[0] && r[1] && !owner) { owner = true; buildOwner(r[0], r[1]); } else { unavailable(); }
+      }).catch(unavailable);
+    } else { unavailable(); }
+  } catch (e) { unavailable(); }
+})();
+</script>
+</body>
+</html>
