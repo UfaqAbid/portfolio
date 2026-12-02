@@ -278,6 +278,15 @@ button.reel.empty b { color: var(--ice); font-size: 1.05rem; }
 .pg.beat .flash { opacity: 0.12; }
 
 .hooks { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+.flip { font: inherit; color: var(--fg); background: none; border: 0; padding: 0; cursor: pointer; perspective: 900px; text-align: left; min-width: 0; }
+.flip .inner { position: relative; display: grid; min-height: 210px; transition: transform .6s; transform-style: preserve-3d; }
+.flip .face { grid-area: 1 / 1; -webkit-backface-visibility: hidden; backface-visibility: hidden; border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: grid; gap: 10px; align-content: start; background: var(--surface); }
+.flip .face p { color: var(--muted); font-size: 0.95rem; }
+.flip .back { transform: rotateY(180deg); border-color: var(--hot); background: color-mix(in srgb, var(--hot) 10%, var(--surface)); }
+.flip .back q { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; line-height: 1.25; quotes: none; }
+.flip .hint { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ice); }
+.flip[aria-pressed="true"] .inner { transform: rotateY(180deg); }
+@media (hover: hover) { .flip:hover .inner { transform: rotateY(180deg); } }
 
 .float-cta { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 15; padding: 12px 22px; border-radius: 999px; background: var(--hot); color: #1d0e05; font-weight: 700; text-decoration: none; box-shadow: 0 8px 30px rgba(255, 157, 108, 0.45); }
 @keyframes showcta { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
@@ -307,7 +316,6 @@ button.reel.empty b { color: var(--ice); font-size: 1.05rem; }
     <ul>
       <li><a href="#services">Services</a></li>
       <li><a href="#work">Work</a></li>
-      <li><a href="#ai">AI process</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="#contact">Hire me</a></li>
     </ul>
@@ -373,32 +381,17 @@ button.reel.empty b { color: var(--ice); font-size: 1.05rem; }
     <p class="note">New to Upwork, not to editing. Ask for a sample in your category and you will get one.</p>
   </section>
 
-  <section id="ai">
+  <section id="hooks">
     <div class="sec-head">
-      <span class="label">AI video process</span>
-      <h2>From script to finished ad.</h2>
-      <p>Generated scenes are only the raw material. The edit is what makes them feel like a real ad.</p>
+      <span class="label">Hook library</span>
+      <h2>Four ways to open an ad.</h2>
+      <p>The first three seconds decide everything. Tap or hover a card to see an example line.</p>
     </div>
-    <div class="aisteps">
-      <div class="pane">
-        <span class="label">1 · Script</span>
-        <pre class="script">SAMPLE SCRIPT
-HOOK 0-3s   "Your skin isn't dry. Your cleanser is."
-DEMO 3-12s  pour, lather, rinse
-PROOF 12-20s  glow close-up
-CTA 20-25s  "Try it for 14 days"</pre>
-        <p>Every scene is planned around a hook, a demo, proof and one clear call to action.</p>
-      </div>
-      <div class="pane">
-        <span class="label">2 · Generate</span>
-        <div class="clips"><div class="clip">Clip 1 · hook</div><div class="clip">Clip 2 · demo</div><div class="clip">Clip 3 · proof</div><div class="clip">Clip 4 · cta</div></div>
-        <p>Scenes made in Higgsfield and Google Flow from the script, then picked and trimmed.</p>
-      </div>
-      <div class="pane">
-        <span class="label">3 · Edit</span>
-        <div id="aifinal" data-dyn><div class="mini"><span class="capn">Final cut</span><small>Captions + masking + sound</small></div></div>
-        <p>Captions, masking, color and sound added so it plays like a real UGC ad.</p>
-      </div>
+    <div class="hooks">
+      <button type="button" class="flip" aria-pressed="false"><span class="inner"><span class="face front"><span class="hint">Hook 1</span><h3>The question</h3><p>Name the viewer's problem in one line.</p></span><span class="face back"><span class="hint">Example</span><q>Still fighting [problem] every morning?</q><p>Opens a loop the viewer wants closed.</p></span></span></button>
+      <button type="button" class="flip" aria-pressed="false"><span class="inner"><span class="face front"><span class="hint">Hook 2</span><h3>Result first</h3><p>Show the outcome, then rewind.</p></span><span class="face back"><span class="hint">Example</span><q>14 days later.</q><p>The payoff comes first, so the viewer stays for how.</p></span></span></button>
+      <button type="button" class="flip" aria-pressed="false"><span class="inner"><span class="face front"><span class="hint">Hook 3</span><h3>The POV</h3><p>Put the viewer inside the moment.</p></span><span class="face back"><span class="hint">Example</span><q>POV: you finally found one that works.</q><p>Feels native to the feed and easy to relate to.</p></span></span></button>
+      <button type="button" class="flip" aria-pressed="false"><span class="inner"><span class="face front"><span class="hint">Hook 4</span><h3>The callout</h3><p>Speak straight to who it's for.</p></span><span class="face back"><span class="hint">Example</span><q>If you run Meta ads, watch this.</q><p>Filters for the right viewer in two seconds.</p></span></span></button>
     </div>
   </section>
 
@@ -477,7 +470,7 @@ CTA 20-25s  "Try it for 14 days"</pre>
   <footer><span>Ufaq Abid · UGC &amp; AI video editor</span></footer>
 </div>
 <div class="aurora" aria-hidden="true"></div>
-<script type="application/json" id="reel-data">{"hero":"ad-1","intro":"","ai":"","slots":[{"id":"ad-1","title":"Make video in 9 16 4bbe69ff"}]}</script>
+<script type="application/json" id="reel-data">{"hero":"ad-1","intro":"","slots":[{"id":"ad-1","title":"Make video in 9 16 4bbe69ff"}]}</script>
 <script id="page-js">
 (function () {
   var N = 15;
@@ -490,12 +483,12 @@ CTA 20-25s  "Try it for 14 days"</pre>
   var state;
   try { state = JSON.parse(document.getElementById("reel-data").textContent); } catch (e) { state = {}; }
   if (!state || typeof state !== "object") state = {};
-  state.hero = state.hero || ""; state.intro = state.intro || ""; state.ai = state.ai || "";
+  state.hero = state.hero || ""; state.intro = state.intro || "";
   state.slots = Array.isArray(state.slots) ? state.slots.slice(0, N) : [];
   while (state.slots.length < N) state.slots.push(null);
 
   var DYN = {};
-  ["reels", "phone", "introcap", "tabs", "aifinal", "bf-status", "rot"].forEach(function (id) { DYN[id] = document.getElementById(id).innerHTML; });
+  ["reels", "phone", "introcap", "tabs", "bf-status", "rot"].forEach(function (id) { DYN[id] = document.getElementById(id).innerHTML; });
   var reelsEl = document.getElementById("reels");
   var phone = document.getElementById("phone");
   var cat = "all", feed = false, previewing = true, owner = false;
@@ -588,13 +581,6 @@ CTA 20-25s  "Try it for 14 days"</pre>
     phone.appendChild(s);
     $("introcap").textContent = state.intro ? "Meet Ufaq" : "";
   }
-  function renderAI() {
-    var a = $("aifinal");
-    if (!state.ai) { a.innerHTML = DYN.aifinal; return; }
-    a.innerHTML = ""; var m = document.createElement("div"); m.className = "mini";
-    var v = loopVideo(state.ai, true); v.autoplay = false; m.appendChild(v); a.appendChild(m);
-  }
-
   function briefText() {
     var p = $("bf-product").value.trim() || "my product";
     return "Hi Ufaq, I need a short video ad for " + p + ", to run on " + $("bf-platform").value + ". I need it " + $("bf-deadline").value + ". I will share my footage or a reference ad. Could you send me a quote?";
@@ -618,6 +604,7 @@ CTA 20-25s  "Try it for 14 days"</pre>
     Object.keys(DYN).forEach(function (id) { var e = wrap.querySelector("#" + id); if (e) e.innerHTML = DYN[id]; });
     wrap.querySelector("#reels").className = "reels";
     wrap.querySelector("#rot").className = "";
+    Array.prototype.forEach.call(wrap.querySelectorAll("#pgctl [aria-pressed], .flip"), function (e) { e.setAttribute("aria-pressed", "false"); });
     wrap.querySelector(".hero").removeAttribute("style");
     Array.prototype.forEach.call(wrap.querySelectorAll("details[open]"), function (d) { d.removeAttribute("open"); });
     Array.prototype.forEach.call(wrap.querySelectorAll("[data-owner]"), function (n) { n.remove(); });
@@ -663,8 +650,7 @@ CTA 20-25s  "Try it for 14 days"</pre>
       catch (e) { say("Could not upload " + f.name + (e && e.code ? " (" + e.code + ")." : ".")); return null; }
     }
     var EXTRAS = [
-      { label: "Intro video (top phone)", get: function () { return state.intro; }, set: function (v) { state.intro = v; renderHero(); } },
-      { label: "AI final ad", get: function () { return state.ai; }, set: function (v) { state.ai = v; renderAI(); } }
+      { label: "Intro video (top phone)", get: function () { return state.intro; }, set: function (v) { state.intro = v; renderHero(); } }
     ];
     function drawExtras() {
       extrasEl.innerHTML = "";
@@ -770,7 +756,12 @@ CTA 20-25s  "Try it for 14 days"</pre>
     }, 2600);
   }
 
-  renderPublic(); renderHero(); renderAI();
+  var canHover = window.matchMedia && matchMedia("(hover: hover)").matches;
+  Array.prototype.forEach.call(document.querySelectorAll(".flip"), function (b) {
+    b.addEventListener("click", function () { if (!canHover) b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"); });
+  });
+
+  renderPublic(); renderHero();
   var wantsEdit = location.hash === "#edit";
   function unavailable() { if (wantsEdit) notice("Editing is not available in this view. Open this page in your browser at claude.ai while signed in to the account that owns it."); }
   try {
