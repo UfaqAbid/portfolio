@@ -278,15 +278,6 @@ button.reel.empty b { color: var(--ice); font-size: 1.05rem; }
 .pg.beat .flash { opacity: 0.12; }
 
 .hooks { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
-.flip { font: inherit; color: var(--fg); background: none; border: 0; padding: 0; cursor: pointer; perspective: 900px; text-align: left; min-width: 0; }
-.flip .inner { position: relative; display: grid; min-height: 210px; transition: transform .6s; transform-style: preserve-3d; }
-.flip .face { grid-area: 1 / 1; -webkit-backface-visibility: hidden; backface-visibility: hidden; border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: grid; gap: 10px; align-content: start; background: var(--surface); }
-.flip .face p { color: var(--muted); font-size: 0.95rem; }
-.flip .back { transform: rotateY(180deg); border-color: var(--hot); background: color-mix(in srgb, var(--hot) 10%, var(--surface)); }
-.flip .back q { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; line-height: 1.25; quotes: none; }
-.flip .hint { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ice); }
-.flip[aria-pressed="true"] .inner { transform: rotateY(180deg); }
-@media (hover: hover) { .flip:hover .inner { transform: rotateY(180deg); } }
 
 .float-cta { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 15; padding: 12px 22px; border-radius: 999px; background: var(--hot); color: #1d0e05; font-weight: 700; text-decoration: none; box-shadow: 0 8px 30px rgba(255, 157, 108, 0.45); }
 @keyframes showcta { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
@@ -380,20 +371,6 @@ button.reel.empty b { color: var(--ice); font-size: 1.05rem; }
     <div class="tabs" id="tabs" data-dyn></div>
     <div class="reels" id="reels" data-dyn></div>
     <p class="note">New to Upwork, not to editing. Ask for a sample in your category and you will get one.</p>
-  </section>
-
-  <section id="hooks">
-    <div class="sec-head">
-      <span class="label">Hook library</span>
-      <h2>Four ways to open an ad.</h2>
-      <p>The first three seconds decide everything. Tap or hover a card to see an example line.</p>
-    </div>
-    <div class="hooks">
-      <button type="button" class="flip" aria-pressed="false"><span class="inner"><span class="face front"><span class="hint">Hook 1</span><h3>The question</h3><p>Name the viewer's problem in one line.</p></span><span class="face back"><span class="hint">Example</span><q>Still fighting [problem] every morning?</q><p>Opens a loop the viewer wants closed.</p></span></span></button>
-      <button type="button" class="flip" aria-pressed="false"><span class="inner"><span class="face front"><span class="hint">Hook 2</span><h3>Result first</h3><p>Show the outcome, then rewind.</p></span><span class="face back"><span class="hint">Example</span><q>14 days later.</q><p>The payoff comes first, so the viewer stays for how.</p></span></span></button>
-      <button type="button" class="flip" aria-pressed="false"><span class="inner"><span class="face front"><span class="hint">Hook 3</span><h3>The POV</h3><p>Put the viewer inside the moment.</p></span><span class="face back"><span class="hint">Example</span><q>POV: you finally found one that works.</q><p>Feels native to the feed and easy to relate to.</p></span></span></button>
-      <button type="button" class="flip" aria-pressed="false"><span class="inner"><span class="face front"><span class="hint">Hook 4</span><h3>The callout</h3><p>Speak straight to who it's for.</p></span><span class="face back"><span class="hint">Example</span><q>If you run Meta ads, watch this.</q><p>Filters for the right viewer in two seconds.</p></span></span></button>
-    </div>
   </section>
 
   <section id="ai">
@@ -641,7 +618,6 @@ CTA 20-25s  "Try it for 14 days"</pre>
     Object.keys(DYN).forEach(function (id) { var e = wrap.querySelector("#" + id); if (e) e.innerHTML = DYN[id]; });
     wrap.querySelector("#reels").className = "reels";
     wrap.querySelector("#rot").className = "";
-    Array.prototype.forEach.call(wrap.querySelectorAll("#pgctl [aria-pressed], .flip"), function (e) { e.setAttribute("aria-pressed", "false"); });
     wrap.querySelector(".hero").removeAttribute("style");
     Array.prototype.forEach.call(wrap.querySelectorAll("details[open]"), function (d) { d.removeAttribute("open"); });
     Array.prototype.forEach.call(wrap.querySelectorAll("[data-owner]"), function (n) { n.remove(); });
@@ -793,11 +769,6 @@ CTA 20-25s  "Try it for 14 days"</pre>
       setTimeout(function () { wi = (wi + 1) % words.length; rot.textContent = words[wi]; rot.className = ""; }, 260);
     }, 2600);
   }
-
-  var canHover = window.matchMedia && matchMedia("(hover: hover)").matches;
-  Array.prototype.forEach.call(document.querySelectorAll(".flip"), function (b) {
-    b.addEventListener("click", function () { if (!canHover) b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"); });
-  });
 
   renderPublic(); renderHero(); renderAI();
   var wantsEdit = location.hash === "#edit";
