@@ -41,28 +41,28 @@ h3 { font-size: 1.3rem; font-weight: 700; }
 p { margin: 0; }
 .label { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ice); }
 
-nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 20px; flex-wrap: wrap; }
+nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 14px; flex-wrap: wrap; }
 .logo { font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; text-decoration: none; }
 .logo span { color: var(--hot); }
 nav ul { display: flex; gap: 8px 20px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
 nav ul a { text-decoration: none; color: var(--muted); font-size: 0.95rem; }
 nav ul a:hover { color: var(--fg); }
 
-.hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center; padding-block: 48px 72px; }
+.hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center; padding-block: 8px 20px; }
 .hero > * { min-width: 0; }
-.hero h1 { font-size: clamp(2.6rem, 7.5vw, 5.2rem); font-weight: 800; letter-spacing: -0.03em; margin-block: 18px 22px; }
+.hero h1 { font-size: clamp(2.2rem, 6vw, 4.4rem); font-weight: 800; letter-spacing: -0.03em; margin-block: 12px 14px; }
 .hero h1 em { font-style: normal; color: var(--hot); text-shadow: 0 0 28px rgba(255, 157, 108, 0.55); }
-.hero p.lead { color: var(--muted); font-size: 1.15rem; max-width: 46ch; }
-.cta-row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 30px; }
+.hero p.lead { color: var(--muted); font-size: 1.05rem; max-width: 46ch; }
+.cta-row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 20px; }
 .btn { display: inline-block; padding: 14px 24px; border-radius: 999px; font-weight: 700; text-decoration: none; border: 1.5px solid var(--line); transition: transform .15s, box-shadow .15s; }
 .btn:hover { transform: translateY(-2px); }
 .btn.primary { background: var(--hot); border-color: var(--hot); color: #1d0e05; box-shadow: 0 0 32px rgba(255, 157, 108, 0.4); }
 .btn.ghost:hover { border-color: var(--ice); color: var(--ice); }
-.meta { display: flex; gap: 10px 26px; flex-wrap: wrap; margin-top: 34px; color: var(--muted); font-size: 0.92rem; }
+.meta { display: flex; gap: 10px 26px; flex-wrap: wrap; margin-top: 20px; color: var(--muted); font-size: 0.92rem; }
 .meta b { color: var(--fg); font-weight: 500; }
 
 .phonecol { display: grid; gap: 14px; justify-items: center; min-width: 0; }
-.phone { width: min(100%, 280px); margin-inline: auto; aspect-ratio: 9 / 16; border-radius: 34px; border: 2px solid var(--line); background: linear-gradient(160deg, #3a2a3f 0%, #123036 55%, #0f4a4a 100%); position: relative; overflow: hidden; box-shadow: 0 0 0 6px var(--surface), 0 30px 80px rgba(255, 157, 108, 0.22); }
+.phone { width: min(100%, 200px); margin-inline: auto; aspect-ratio: 9 / 16; border-radius: 34px; border: 2px solid var(--line); background: linear-gradient(160deg, #3a2a3f 0%, #123036 55%, #0f4a4a 100%); position: relative; overflow: hidden; box-shadow: 0 0 0 6px var(--surface), 0 30px 80px rgba(255, 157, 108, 0.22); }
 .phone .cap { position: absolute; inset: auto 16px 74px; text-align: center; font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; line-height: 1.15; text-transform: uppercase; }
 .phone .cap span { background: var(--hot); color: #1d0e05; padding: 0 8px; border-radius: 6px; }
 .phone .hook { position: absolute; top: 20px; left: 16px; right: 16px; display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.7rem; color: var(--ice); }
@@ -82,7 +82,7 @@ nav ul a:hover { color: var(--fg); }
 .cl.h { background: var(--hot); flex: 12; } .cl.b { background: var(--ice); flex: 52; } .cl.c { background: #f6d98b; flex: 20; } .cl.g { background: #8fb8ff; flex: 16; }
 .timeline .row { display: flex; flex: 1; gap: 3px; }
 
-section { padding-block: 72px; border-top: 1px solid var(--line); }
+section { padding-block: 56px; border-top: 1px solid var(--line); }
 .sec-head { display: grid; gap: 14px; margin-bottom: 40px; max-width: 640px; }
 .sec-head p { color: var(--muted); }
 
@@ -99,7 +99,17 @@ section { padding-block: 72px; border-top: 1px solid var(--line); }
 .tab.feedbtn { margin-left: auto; }
 .tab.feedbtn[aria-pressed="true"] { background: var(--hot); border-color: var(--hot); }
 
-.reels { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 260px)); justify-content: start; gap: 18px; }
+.reels { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 18px; }
+.reels > .rcard, .reels > .slotwrap { max-width: 300px; width: 100%; }
+#work { padding-block: 28px 48px; border-top: 0; }
+#work .label { display: none; }
+#work .sec-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; max-width: none; margin-bottom: 12px; }
+#work .sec-head p { font-size: 0.92rem; }
+#work h2 { font-size: clamp(1.7rem, 4vw, 2.2rem); }
+#work .tabs { margin-bottom: 16px; }
+.hint-badge { position: absolute; top: 10px; left: 10px; z-index: 2; font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: .08em; text-transform: uppercase; background: rgba(5, 14, 18, .74); color: #fff; padding: 4px 10px; border-radius: 999px; pointer-events: none; }
+.reel.vid { cursor: pointer; }
+.reels.feed .hint-badge { display: none; }
 .rcard, .slotwrap { display: grid; gap: 10px; min-width: 0; align-content: start; }
 .reel { aspect-ratio: 9 / 14; max-width: 100%; border-radius: 18px; border: 1px dashed #3a6470; display: grid; place-content: center; gap: 8px; text-align: center; padding: 20px; background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(255,255,255,.025) 14px 28px); }
 .reel b { font-family: var(--font-display); font-size: 1.15rem; }
@@ -214,19 +224,35 @@ button.reel.empty:hover { background: color-mix(in srgb, var(--ice) 14%, transpa
 button.reel.empty b { color: var(--ice); font-size: 1.05rem; }
 
 @media (max-width: 800px) {
-  .hero { grid-template-columns: 1fr; gap: 40px; padding-block: 24px 48px; }
+  .hero { grid-template-columns: 1fr; gap: 28px; padding-block: 12px 28px; }
+  .phone { width: min(100%, 200px); }
+  .phonecol:not(.has-intro) { display: none; }
+  section { padding-block: 44px; }
+  nav { padding-block: 14px; }
+  nav ul { gap: 6px 16px; }
+  nav ul a { font-size: 0.9rem; }
+  .reels { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .reels > .rcard, .reels > .slotwrap { max-width: none; }
+  .hero { gap: 20px; padding-block: 4px 16px; }
+  .hero h1 { font-size: clamp(2rem, 9vw, 2.6rem); }
+  .hero p.lead { font-size: 0.98rem; }
+  .hero .cta-row { gap: 10px; margin-top: 14px; flex-wrap: nowrap; }
+  .hero .btn { padding: 11px 16px; font-size: 0.95rem; white-space: nowrap; }
+  .meta { gap: 4px 16px; margin-top: 12px; font-size: 0.85rem; }
+  .tabs { gap: 6px; }
+  .tab { font-size: 0.85rem; padding: 6px 12px; }
   .cmp, .brief { grid-template-columns: 1fr; gap: 32px; }
   .step { border-left: 0; border-top: 1px solid var(--line); }
   .step:first-child { border-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .phone .bar i, .aurora { animation: none; } html { scroll-behavior: auto; } .btn { transition: none; } }
 .progress { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--ice), var(--hot)); transform-origin: 0 50%; transform: scaleX(0); z-index: 20; pointer-events: none; }
-.rotline { margin-top: 14px; font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; }
+.rotline { margin-top: 10px; font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; }
 #rot { display: inline-block; color: var(--hot); transition: opacity .25s, transform .25s; }
 #rot.out { opacity: 0; transform: translateY(6px); }
 .hero { position: relative; }
 .hero::before { content: ""; position: absolute; inset: -40px 0; background: radial-gradient(360px circle at var(--mx, 72%) var(--my, 30%), rgba(126, 232, 199, 0.10), transparent 60%); pointer-events: none; z-index: -1; }
-.marquee { overflow: hidden; border-block: 1px solid var(--line); margin-bottom: 72px; padding-block: 14px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee { overflow: hidden; border-block: 1px solid var(--line); margin-bottom: 72px; padding-block: 12px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .marquee .track { display: flex; width: max-content; font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .marquee .track span { white-space: nowrap; padding-inline: 22px; }
 .marquee .track span::after { content: "\2726"; margin-left: 44px; color: var(--hot); }
@@ -312,10 +338,10 @@ button.reel.empty b { color: var(--ice); font-size: 1.05rem; }
   <div class="progress" aria-hidden="true"></div>
   <a class="float-cta" href="https://www.upwork.com/freelancers/~01851a2e02042d473b" target="_blank" rel="noopener">Hire me</a>
   <nav>
-    <a class="logo" href="#top">Ufaq<span>.</span>edits</a>
+    <a class="logo" href="#top">Ufaq Abid</a>
     <ul>
-      <li><a href="#services">Services</a></li>
       <li><a href="#work">Work</a></li>
+      <li><a href="#services">Services</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="#contact">Hire me</a></li>
     </ul>
@@ -347,6 +373,17 @@ button.reel.empty b { color: var(--ice); font-size: 1.05rem; }
     </div>
   </header>
 
+  <section id="work">
+    <div class="sec-head">
+      <span class="label">Selected work</span>
+      <h2>Sample reels.</h2>
+      <p id="workhint">Hover over a video to play it.</p>
+    </div>
+    <div class="tabs" id="tabs" data-dyn></div>
+    <div class="reels" id="reels" data-dyn></div>
+    <p class="note">New to Upwork, not to editing. Ask for a sample in your category and you will get one.</p>
+  </section>
+
   <div class="marquee" aria-hidden="true"><div class="track"><span>TikTok Ads</span><span>Instagram Reels</span><span>YouTube Shorts</span><span>UGC Ads</span><span>AI Video</span><span>Captions &amp; Masking</span><span>Sound Design</span><span>Ad Variations</span><span>TikTok Ads</span><span>Instagram Reels</span><span>YouTube Shorts</span><span>UGC Ads</span><span>AI Video</span><span>Captions &amp; Masking</span><span>Sound Design</span><span>Ad Variations</span></div></div>
 
   <div class="timeline" aria-label="How a short ad is structured on the timeline">
@@ -368,17 +405,6 @@ button.reel.empty b { color: var(--ice); font-size: 1.05rem; }
       <article class="card"><span class="tag">AI</span><h3>AI video generation</h3><p>Product visuals and scenes generated from a script, then edited with captions and masking so they sit inside a real ad.</p></article>
       <article class="card"><span class="tag">Ads</span><h3>Ad variations</h3><p>Several hooks and cuts of one concept, so you can test what performs on Meta and TikTok without reshooting.</p></article>
     </div>
-  </section>
-
-  <section id="work">
-    <div class="sec-head">
-      <span class="label">Selected work</span>
-      <h2>Sample reels.</h2>
-      <p>Filter by style, and switch to feed view to see each ad the way a customer would scroll past it.</p>
-    </div>
-    <div class="tabs" id="tabs" data-dyn></div>
-    <div class="reels" id="reels" data-dyn></div>
-    <p class="note">New to Upwork, not to editing. Ask for a sample in your category and you will get one.</p>
   </section>
 
   <section id="hooks">
@@ -488,10 +514,13 @@ button.reel.empty b { color: var(--ice); font-size: 1.05rem; }
   while (state.slots.length < N) state.slots.push(null);
 
   var DYN = {};
-  ["reels", "phone", "introcap", "tabs", "bf-status", "rot"].forEach(function (id) { DYN[id] = document.getElementById(id).innerHTML; });
+  ["reels", "phone", "introcap", "tabs", "bf-status", "rot", "workhint"].forEach(function (id) { DYN[id] = document.getElementById(id).innerHTML; });
   var reelsEl = document.getElementById("reels");
   var phone = document.getElementById("phone");
   var cat = "all", feed = false, previewing = true, owner = false;
+  var HOVER = !!(window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches);
+  var REDUCE = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  if (!HOVER) $("workhint").textContent = "Tap a video to play it.";
 
   function $(id) { return document.getElementById(id); }
   function blob(id) { return "videos/" + id + ".mp4"; }
@@ -505,19 +534,39 @@ button.reel.empty b { color: var(--ice); font-size: 1.05rem; }
     return v;
   }
 
-  function videoFig(r, caption) {
+  var io = null, vis = new Map();
+  function resetIO() { if (io) io.disconnect(); vis.clear(); io = null; }
+  function watch(el, v) {
+    if (!io) io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { vis.set(e.target, { v: e.target._v, r: e.isIntersecting ? e.intersectionRatio : 0 }); });
+      var best = null, br = 0.55;
+      vis.forEach(function (o) { if (o.r > br) { br = o.r; best = o.v; } });
+      vis.forEach(function (o) { if (o.v === best) playIt(o.v); else o.v.pause(); });
+    }, { threshold: [0, 0.25, 0.55, 0.75, 1] });
+    el._v = v; io.observe(el);
+  }
+  function videoFig(r, preview) {
     var el = document.createElement("figure");
     el.className = "reel vid";
-    var v = loopVideo(r.id, true);
+    var v = document.createElement("video");
+    v.src = blob(r.id) + "#t=0.1"; v.muted = true; v.loop = true; v.playsInline = true; v.preload = "metadata";
+    v.setAttribute("playsinline", "");
+    if (!preview || !HOVER) v.controls = true;
     v.addEventListener("play", function () {
       document.querySelectorAll("#reels video").forEach(function (o) { if (o !== v) o.pause(); });
     });
     el.appendChild(v);
-    if (caption) { var c = document.createElement("figcaption"); c.textContent = r.title || ""; el.appendChild(c); }
     var fx = document.createElement("div"); fx.className = "fx";
-    fx.innerHTML = '<div class="rail"><i>♥</i><i>…</i><i>➤</i></div><div class="who"><b>@yourbrand</b><br><span></span></div>';
-    fx.querySelector("span").textContent = r.title || "";
+    fx.innerHTML = '<div class="rail"><i>\u2665</i><i>\u2026</i><i>\u27A4</i></div><div class="who"><b>@yourbrand</b></div>';
     el.appendChild(fx);
+    if (preview && HOVER) {
+      var badge = document.createElement("span"); badge.className = "hint-badge"; badge.textContent = "Hover to play"; el.appendChild(badge);
+      el.addEventListener("mouseenter", function () { try { v.currentTime = 0; } catch (e) {} playIt(v); badge.textContent = "Click for sound"; });
+      el.addEventListener("mouseleave", function () { v.pause(); v.muted = true; try { v.currentTime = 0.1; } catch (e) {} badge.textContent = "Hover to play"; });
+      el.addEventListener("click", function () { v.muted = !v.muted; badge.textContent = v.muted ? "Click for sound" : "Sound on"; if (v.paused) playIt(v); });
+    } else if (preview && !REDUCE && "IntersectionObserver" in window) {
+      watch(el, v);
+    }
     return el;
   }
   function whyEl(text) {
@@ -530,35 +579,30 @@ button.reel.empty b { color: var(--ice); font-size: 1.05rem; }
 
   function renderTabs() {
     var t = $("tabs"); t.innerHTML = "";
-    if (!previewing) return;
-    var all = items();
-    ["all"].concat(CATS).forEach(function (c) {
-      var n = c === "all" ? all.length : all.filter(function (x) { return x.cat === c; }).length;
-      var b = document.createElement("button"); b.type = "button"; b.className = "tab";
-      b.textContent = c === "all" ? "All" : c; b.disabled = n === 0;
-      b.setAttribute("aria-pressed", String(cat === c));
-      b.addEventListener("click", function () { cat = c; renderPublic(); });
-      t.appendChild(b);
-    });
-    if (filled().length) {
-      var fb = document.createElement("button"); fb.type = "button"; fb.className = "tab feedbtn";
-      fb.textContent = "Feed view"; fb.setAttribute("aria-pressed", String(feed));
-      fb.addEventListener("click", function () { feed = !feed; renderPublic(); });
-      t.appendChild(fb);
-    }
+    if (!previewing || !filled().length) return;
+    var all = filled();
+    var present = CATS.filter(function (c) { return all.some(function (x) { return x.cat === c; }); });
+    if (present.length >= 2) {
+      ["all"].concat(present).forEach(function (c) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "tab";
+        b.textContent = c === "all" ? "All" : c;
+        b.setAttribute("aria-pressed", String(cat === c));
+        b.addEventListener("click", function () { cat = c; renderPublic(); });
+        t.appendChild(b);
+      });
+    } else { cat = "all"; }
+    var fb = document.createElement("button"); fb.type = "button"; fb.className = "tab feedbtn";
+    fb.textContent = "Feed view"; fb.setAttribute("aria-pressed", String(feed));
+    fb.addEventListener("click", function () { feed = !feed; renderPublic(); });
+    t.appendChild(fb);
   }
   function renderPublic() {
-    previewing = true;
+    previewing = true; resetIO();
     reelsEl.innerHTML = ""; reelsEl.className = "reels" + (feed ? " feed" : "");
     items().filter(function (x) { return cat === "all" || x.cat === cat; }).forEach(function (r) {
       var w = document.createElement("div"); w.className = "rcard";
       if (r.id) {
-        var fig = videoFig(r, true); w.appendChild(fig);
-        if (window.matchMedia && matchMedia("(hover: hover)").matches) {
-          var hv = fig.querySelector("video"), started = false;
-          fig.addEventListener("mouseenter", function () { if (hv.paused) { started = true; playIt(hv); } });
-          fig.addEventListener("mouseleave", function () { if (started) { hv.pause(); started = false; } });
-        }
+        w.appendChild(videoFig(r, true));
       }
       else {
         var e = document.createElement("div"); e.className = "reel"; e.innerHTML = "<b></b><span>Sample reel coming soon</span>";
@@ -571,6 +615,7 @@ button.reel.empty b { color: var(--ice); font-size: 1.05rem; }
   }
 
   function renderHero() {
+    phone.parentNode.classList.toggle("has-intro", !!state.intro);
     var id = state.intro;
     if (!id) { var h = filled().filter(function (r) { return r.id === state.hero; })[0]; id = h ? h.id : ""; }
     if (!id) { phone.innerHTML = DYN.phone; $("introcap").textContent = ""; return; }
@@ -629,7 +674,7 @@ button.reel.empty b { color: var(--ice); font-size: 1.05rem; }
   function buildOwner(assets, artifact) {
     var box = document.createElement("div"); box.className = "owner"; box.setAttribute("data-owner", "");
     box.innerHTML = '<div class="owner-bar"><button type="button" class="btn primary" id="addBtn">+ Add videos</button><button type="button" class="btn ghost" id="viewBtn">Preview as client</button><button type="button" class="btn ghost" id="saveBtn" disabled>Save changes</button><span id="ownerMsg" role="status"></span></div>'
-      + '<p class="note">Only you see this box. Upload an MP4 or WebM (up to 20 MB) into any numbered box below, then press Save changes.</p>'
+      + '<p class="note">Only you see this box. Use + Upload video below to add a reel (MP4 or WebM, up to 20 MB), then press Save changes.</p>'
       + '<div class="extras" id="extras"></div>'
       + '<input type="file" id="fileIn" accept="video/mp4,video/webm" multiple hidden>';
     reelsEl.parentNode.insertBefore(box, $("tabs"));
@@ -670,13 +715,12 @@ button.reel.empty b { color: var(--ice); font-size: 1.05rem; }
     function draw() {
       previewing = false; $("tabs").innerHTML = "";
       reelsEl.innerHTML = ""; reelsEl.className = "reels";
+      var shownEmpty = false;
       state.slots.forEach(function (r, i) {
         var w = document.createElement("div"); w.className = "slotwrap";
+        if (!r && shownEmpty) return;
         if (r) {
           w.appendChild(videoFig(r, false));
-          var inp = document.createElement("input"); inp.type = "text"; inp.id = "title-" + i; inp.value = r.title || ""; inp.setAttribute("aria-label", "Title for box " + (i + 1));
-          inp.addEventListener("input", function () { r.title = inp.value; dirty(); });
-          w.appendChild(inp);
           var sel = document.createElement("select"); sel.id = "cat-" + i; sel.setAttribute("aria-label", "Style for box " + (i + 1));
           [["", "No style"], ["UGC", "UGC"], ["Reels", "Reels"], ["AI", "AI"]].forEach(function (o) { var op = document.createElement("option"); op.value = o[0]; op.textContent = o[1]; if ((r.cat || "") === o[0]) op.selected = true; sel.appendChild(op); });
           sel.addEventListener("change", function () { r.cat = sel.value; dirty(); });
@@ -693,8 +737,9 @@ button.reel.empty b { color: var(--ice); font-size: 1.05rem; }
           add("Remove", function () { if (state.hero === r.id) state.hero = ""; state.slots[i] = null; dirty(); renderHero(); draw(); });
           w.appendChild(b);
         } else {
+          shownEmpty = true;
           var e = document.createElement("button"); e.type = "button"; e.className = "reel empty";
-          e.innerHTML = "<b>+ Upload video</b><span></span>"; e.querySelector("span").textContent = "Box " + (i + 1);
+          e.innerHTML = "<b>+ Upload video</b><span></span>"; e.querySelector("span").textContent = "Add the next video";
           e.addEventListener("click", function () { pick(false, function (files) { put(i, files[0]); }); });
           w.appendChild(e);
         }
@@ -707,7 +752,7 @@ button.reel.empty b { color: var(--ice); font-size: 1.05rem; }
     }
     async function put(i, f) {
       var res = await up(f); if (!res) return false;
-      state.slots[i] = { id: res.id, title: f.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " "), cat: "", note: "" };
+      state.slots[i] = { id: res.id, title: "", cat: "", note: "" };
       if (!state.hero) state.hero = res.id;
       dirty(); renderHero(); draw(); say("Added " + f.name + "."); return true;
     }
@@ -762,7 +807,7 @@ button.reel.empty b { color: var(--ice); font-size: 1.05rem; }
   });
 
   renderPublic(); renderHero();
-  var wantsEdit = location.hash === "#edit";
+  var wantsEdit = false;
   function unavailable() { if (wantsEdit) notice("Editing is not available in this view. Open this page in your browser at claude.ai while signed in to the account that owns it."); }
   try {
     if (window.claude && window.claude.use) {
