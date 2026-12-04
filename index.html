@@ -83,7 +83,7 @@ nav ul a:hover { color: var(--fg); }
 .timeline .row { display: flex; flex: 1; gap: 3px; }
 
 section { padding-block: 56px; border-top: 1px solid var(--line); }
-.sec-head { display: grid; gap: 14px; margin-bottom: 40px; max-width: 640px; }
+.sec-head { display: grid; gap: 12px; margin-bottom: 28px; max-width: 640px; }
 .sec-head p { color: var(--muted); }
 
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
@@ -172,10 +172,13 @@ figure.reel { margin: 0; }
 .pkg .price { font-family: var(--font-display); font-weight: 800; font-size: 1.4rem; }
 
 .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
-.step { padding: 26px; display: grid; gap: 8px; border-left: 1px solid var(--line); min-width: 0; align-content: start; }
+.step { padding: 20px 22px; display: grid; grid-template-columns: auto 1fr; column-gap: 14px; row-gap: 2px; border-left: 1px solid var(--line); min-width: 0; align-content: start; }
 .step:first-child { border-left: 0; }
 .step .t { font-family: var(--font-mono); color: var(--ice); font-size: 0.8rem; }
-.step p { color: var(--muted); font-size: 0.95rem; }
+.step p { color: var(--muted); font-size: 0.95rem; grid-column: 1 / -1; margin-top: 10px; }
+.step .t { align-self: end; }
+.step h3 { align-self: start; }
+#process .sec-head { margin-bottom: 24px; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 10px; }
 .chip { --c: #6ea8ff; padding: 8px 16px; border-radius: 999px; font-size: 0.95rem; font-weight: 500; color: var(--c); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); background: color-mix(in srgb, var(--c) 12%, var(--surface)); }
@@ -332,9 +335,7 @@ button.reel.empty b { color: var(--ice); font-size: 1.05rem; }
 }
 @media (max-width: 800px) { .play { grid-template-columns: 1fr; gap: 32px; } .pg { max-width: 300px; margin-inline: auto; } }
 
-.ico { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; color: var(--ice); background: color-mix(in srgb, var(--ice) 14%, var(--surface)); border: 1px solid color-mix(in srgb, var(--ice) 35%, transparent); }
-.step:nth-child(2) .ico { color: var(--hot); background: color-mix(in srgb, var(--hot) 14%, var(--surface)); border-color: color-mix(in srgb, var(--hot) 35%, transparent); }
-.step:nth-child(4) .ico { color: var(--hot); background: color-mix(in srgb, var(--hot) 14%, var(--surface)); border-color: color-mix(in srgb, var(--hot) 35%, transparent); }
+.ico { width: 42px; height: 42px; border-radius: 12px; grid-row: 1 / span 2; display: grid; place-items: center; color: var(--ice); background: color-mix(in srgb, var(--ice) 14%, var(--surface)); border: 1px solid color-mix(in srgb, var(--ice) 35%, transparent); }
 button.chip { font: inherit; font-size: 0.95rem; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: transform .15s, background .2s; }
 button.chip:hover { transform: translateY(-2px); background: color-mix(in srgb, var(--c) 22%, var(--surface)); }
 button.chip .pl { transition: transform .25s; flex: none; }
