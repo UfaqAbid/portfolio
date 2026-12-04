@@ -95,13 +95,9 @@ em { font-style: normal; color: var(--lime); }
 /* work carousel */
 .work .in-w { max-width: 1240px; }
 .whead { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; }
-.ctrl { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
-.ctrl button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); cursor: pointer; display: grid; place-items: center; }
-.ctrl button:hover { border-color: var(--lime); color: var(--lime); }
-.ctrl .num { min-width: 70px; text-align: center; color: var(--fg); }
-.track { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px var(--gr) 18px var(--gx); margin-inline: calc(var(--gx) * -1) calc(var(--gr) * -1); scrollbar-width: none; scroll-padding-inline: var(--gx); }
-.track::-webkit-scrollbar { display: none; }
-.vc { flex: 0 0 clamp(200px, 62vw, 270px); scroll-snap-align: start; aspect-ratio: 9 / 15; border-radius: 22px; overflow: hidden; position: relative; border: 1px solid var(--line); background: #000; cursor: pointer; transition: border-color .25s, box-shadow .25s, transform .25s; }
+.track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 700px) { .track { grid-template-columns: repeat(auto-fill, minmax(200px, 260px)); justify-content: start; gap: 18px; } }
+.vc { aspect-ratio: 9 / 15; width: 100%; border-radius: 22px; overflow: hidden; position: relative; border: 1px solid var(--line); background: #000; cursor: pointer; transition: border-color .25s, box-shadow .25s, transform .25s; }
 .vc:hover, .vc.on { border-color: rgba(200, 255, 61, 0.7); box-shadow: 0 0 36px rgba(200, 255, 61, 0.18); transform: translateY(-4px); }
 .vc video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .vc .badge { position: absolute; left: 10px; top: 10px; font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: .1em; text-transform: uppercase; background: rgba(4, 6, 10, 0.7); padding: 4px 10px; border-radius: 999px; pointer-events: none; }
@@ -219,9 +215,8 @@ em { font-style: normal; color: var(--lime); }
     <div class="in-w">
       <div class="whead" data-r>
         <div style="display:grid;gap:12px"><p class="eyebrow">Selected work</p><h2>Sample reels.</h2></div>
-        <div class="ctrl"><button type="button" id="prev" aria-label="Previous video"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><span class="num" id="num">01 / 12</span><button type="button" id="next" aria-label="Next video"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></div>
       </div>
-      <div class="track" id="track" data-r style="--d:1" tabindex="0" aria-label="Sample reels, scroll sideways"></div>
+      <div class="track" id="track" data-r style="--d:1" aria-label="Sample reels"></div>
       <p class="note" id="worknote" data-r style="--d:2">Hover over a video to play it. Swipe or use the arrows for more.</p>
     </div>
   </section>
@@ -345,28 +340,38 @@ em { font-style: normal; color: var(--lime); }
   addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); upd();
   $("up").addEventListener("click", function () { var t = curN === SECTIONS ? secs[0] : secs[curN]; t.scrollIntoView({ behavior: REDUCE ? "auto" : "smooth" }); });
 
-  /* carousel */
-  var track = $("track"), cards = [];
+  /* reels grid */
+  var track = $("track"), cards = [], vis = new Map();
+  function playIt(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  var SOUND = HOVER ? "Click for sound" : "Tap for sound";
   for (var i = 1; i <= N; i++) (function (i) {
     var d = document.createElement("div"); d.className = "vc"; d.tabIndex = 0;
     var v = document.createElement("video"); v.src = "videos/ad-" + i + ".mp4#t=0.1"; v.muted = true; v.loop = true; v.playsInline = true; v.preload = "metadata"; v.setAttribute("playsinline", "");
     d.appendChild(v);
-    var b = document.createElement("span"); b.className = "badge"; b.textContent = HOVER ? "Hover to play" : "Tap to play"; d.appendChild(b);
+    var b = document.createElement("span"); b.className = "badge"; b.textContent = HOVER ? "Hover to play" : SOUND; d.appendChild(b);
     var ix = document.createElement("span"); ix.className = "idx"; ix.textContent = pad(i); d.appendChild(ix);
-    function stop() { v.pause(); v.muted = true; d.classList.remove("on"); try { v.currentTime = 0.1; } catch (e) {} b.textContent = HOVER ? "Hover to play" : "Tap to play"; }
-    function go() { cards.forEach(function (o) { if (o.d !== d) o.stop(); }); d.classList.add("on"); var p = v.play(); if (p && p.catch) p.catch(function () {}); b.textContent = v.muted ? "Click for sound" : "Sound on"; }
-    if (HOVER) { d.addEventListener("mouseenter", go); d.addEventListener("mouseleave", stop); d.addEventListener("click", function () { v.muted = !v.muted; b.textContent = v.muted ? "Click for sound" : "Sound on"; }); }
-    else { d.addEventListener("click", function () { if (v.paused) go(); else stop(); }); }
-    d.addEventListener("keydown", function (e) { if (e.key === "Enter") d.click(); });
-    track.appendChild(d); cards.push({ d: d, v: v, stop: stop, go: go });
+    function stop() { v.pause(); v.muted = true; d.classList.remove("on"); try { v.currentTime = 0.1; } catch (e) {} b.textContent = HOVER ? "Hover to play" : SOUND; }
+    function go() { cards.forEach(function (o) { if (o.d !== d) o.stop(); }); d.classList.add("on"); playIt(v); b.textContent = v.muted ? SOUND : "Sound on"; }
+    function toggleSound() { v.muted = !v.muted; b.textContent = v.muted ? SOUND : "Sound on"; if (v.paused) playIt(v); }
+    if (HOVER) { d.addEventListener("mouseenter", function () { try { v.currentTime = 0; } catch (e) {} go(); }); d.addEventListener("mouseleave", stop); }
+    d.addEventListener("click", toggleSound);
+    d.addEventListener("keydown", function (e) { if (e.key === "Enter") toggleSound(); });
+    track.appendChild(d); cards.push({ d: d, v: v, stop: stop });
   })(i);
-  if (!HOVER) $("worknote").textContent = "Tap a video to play it. Swipe for more.";
-  function idx() { var w = cards[0].d.offsetWidth + 16, i = Math.round(track.scrollLeft / w); return Math.max(0, Math.min(N - 1, i)); }
-  function num() { $("num").textContent = pad(idx() + 1) + " / " + N; }
-  track.addEventListener("scroll", num, { passive: true });
-  function slide(dir) { var w = cards[0].d.offsetWidth + 16; track.scrollBy({ left: dir * w, behavior: REDUCE ? "auto" : "smooth" }); }
-  $("prev").addEventListener("click", function () { slide(-1); }); $("next").addEventListener("click", function () { slide(1); });
-  num();
+  if (!HOVER) $("worknote").textContent = "Videos play as you scroll. Tap one for sound.";
+  else $("worknote").textContent = "Hover over a video to play it. Click for sound.";
+  if (!HOVER && !REDUCE && "IntersectionObserver" in window) {
+    var vio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { vis.set(e.target, e.isIntersecting ? e.intersectionRatio : 0); });
+      var best = null, br = 0.55;
+      vis.forEach(function (r, el) { if (r > br) { br = r; best = el; } });
+      cards.forEach(function (o) {
+        if (o.d === best) { if (o.v.paused) { o.d.classList.add("on"); playIt(o.v); } }
+        else if (!o.v.paused) o.stop();
+      });
+    }, { threshold: [0, 0.25, 0.55, 0.75, 1] });
+    cards.forEach(function (o) { vio.observe(o.d); });
+  }
 
   /* kit pills */
   var KIT = [["Video Editing", "Cutting raw footage into tight, platform-ready videos: pacing, transitions, color and sound."], ["UGC", "Creator-style footage edited so it feels native to the feed, not like a polished commercial."], ["Short Video Ads", "15 to 60 second ads built around a hook in the first three seconds, a clear offer and a call to action."], ["TikTok Ads", "Vertical edits with trend-aware pacing, captions in the safe zone and sound design made for TikTok."], ["Instagram Marketing", "Reels and story cuts sized and paced for Instagram, with hooks that stop the scroll."], ["Social Media Advertising", "Several hooks and cuts of one concept for Meta and TikTok, so you can test what performs."], ["Amazon Marketing", "Product videos for Amazon listings and ads that show the main benefit fast."], ["AI Video Generation", "Product visuals and scenes generated from a script, then edited into a real ad."], ["AI Content Creation", "Scripts, visuals and ideas made with AI tools, then shaped into finished content."], ["CapCut", "Fast, trend-ready edits with auto captions, effects and templates for quick turnarounds."], ["Adobe After Effects", "Motion graphics, masking and polished text animation for ads that need extra finish."], ["Higgsfield", "An AI video tool I use to generate shots straight from a script."], ["Google Flow", "Google's AI filmmaking tool, which I use to generate scenes and clips for ads."]];
